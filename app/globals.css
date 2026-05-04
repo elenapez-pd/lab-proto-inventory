@@ -2,11 +2,17 @@
 @import "@flatpay-lab/tailwind-preset";
 
 /*
- * The Flatpay design system is wired by the @flatpay-lab/tailwind-preset
- * import above. It bundles the token CSS, the @theme inline mappings
- * (background / foreground / radius / etc.), and the @source directive
- * that tells Tailwind to scan @flatpay-lab/ui's source for utility class
- * usage.
+ * Tell Tailwind v4's class scanner where to find @flatpay-lab/ui's source —
+ * without this, utilities used inside <Button>, <StatusPill>, etc. don't get
+ * emitted in the prototype's stylesheet and components render unstyled.
+ * The preset can't include this directive because the path is relative to
+ * THIS file's location, which only the consumer knows.
+ */
+@source "../node_modules/@flatpay-lab/ui/src/**/*.{ts,tsx}";
+
+/*
+ * The rest of the design system (tokens, @theme inline mappings, base
+ * styles) is wired by the @flatpay-lab/tailwind-preset import above.
  *
  * The prototype-side font wiring stays here: app/fonts.ts uses
  * next/font/local to expose --font-display, --font-sans, and --font-mono,
