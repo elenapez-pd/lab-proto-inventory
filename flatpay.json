@@ -1,0 +1,22 @@
+{
+  "$schema": "https://flatpay-lab.vercel.app/schemas/manifest.json",
+  "name": "Untitled prototype",
+  "slug": "untitled-prototype",
+  "description": "Replace this with a one-sentence summary of what you're prototyping. The Flatpay Lab directory shows this under the prototype's name.",
+  "status": "idea",
+  "risk": "low",
+  "dataClass": "internal",
+  "allowedEnvs": ["local", "preview"],
+  "model": {
+    "provider": "anthropic",
+    "name": "claude-opus-4-7"
+  },
+  "owner": {
+    "githubLogin": "your-github-handle"
+  },
+  "tags": [],
+  "launch": {
+    "install": "pnpm install",
+    "dev": "pnpm dev"
+  }
+}

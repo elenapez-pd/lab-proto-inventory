@@ -1,0 +1,49 @@
+@import "tailwindcss";
+@import "@flatpay-lab/tailwind-preset";
+
+/*
+ * The Flatpay design system is wired by the @flatpay-lab/tailwind-preset
+ * import above. It bundles the token CSS, the @theme inline mappings
+ * (background / foreground / radius / etc.), and the @source directive
+ * that tells Tailwind to scan @flatpay-lab/ui's source for utility class
+ * usage.
+ *
+ * The prototype-side font wiring stays here: app/fonts.ts uses
+ * next/font/local to expose --font-display, --font-sans, and --font-mono,
+ * which the preset's @theme block consumes by name.
+ */
+
+html,
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+* {
+  border-color: var(--border);
+}
+
+.font-mono,
+[class*="font-mono"] {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* .eyebrow — short ALL-CAPS section labels. Matches the Flatpay system. */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.6875rem;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.eyebrow-lg {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}

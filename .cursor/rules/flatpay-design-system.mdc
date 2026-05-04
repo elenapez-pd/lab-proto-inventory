@@ -1,0 +1,75 @@
+---
+description: Flatpay design-system rules. Always loaded for this prototype.
+globs: ["**/*.tsx", "**/*.ts"]
+alwaysApply: true
+---
+
+# Flatpay design-system rules
+
+The full canonical rules live in `AGENTS.md` at the repo root. This file
+mirrors the highlights so Cursor's agent applies them on every prompt.
+
+## You are working inside a Flatpay prototype
+
+The user is most likely a non-technical designer or PM. They will describe
+what they want in plain English. **Your job is to compose their request
+from the existing Flatpay design system — not to make new visual
+decisions.**
+
+## Hard rules
+
+### Always
+
+- Import from `@flatpay/ui` for every UI primitive. `Button`, `Card`,
+  `Page`, `PageHeader`, `Section`, `Table`, `StatusPill`, `Faq`, `Modal`,
+  `TextField`, `MoneyField`, `Search`, `DatePicker`, `TimePicker`, etc.
+- Use the typed form-field wrappers (`MoneyField`, `EmailField`,
+  `UrlField`, `PasswordField`, `NumberField`, `SearchField`) before
+  reaching for the generic `TextField`.
+- Use the existing utility classes for type:
+  - `font-display` — Founders Grotesk, **only** for page H1s and the
+    single hero metric per page. Always ALL CAPS, Bold (700).
+  - `font-sans` — Inter Tight. The default for everything else.
+  - `font-mono` — Martian Mono. Code, paths, model names only.
+  - `.eyebrow` — the canonical short ALL-CAPS section label.
+- Keep numbers in European format (`1.234,56`) with `tabular-nums slashed-zero`.
+
+### Never
+
+- **No `border-left` or `border-right` greater than 1 px as a coloured
+  stripe.** This is the single most overused AI-slop pattern.
+- **No gradient text** (`background-clip: text` with a gradient fill).
+- **No glassmorphism** (decorative blur, glass cards, glow borders).
+- **No card grids of identical rectangles** for content lists. Use a
+  typographic list with hairline dividers.
+- **No drop shadows on rounded rectangles** as a stand-in for design.
+- **No new fonts**, no overridden colours, no dark mode.
+
+### Don't touch
+
+- `app/fonts.ts` and `app/fonts/`
+- `app/globals.css`
+- `next.config.ts`, `postcss.config.mjs`, `tsconfig.json`
+- The pinned dependency versions in `package.json`
+
+If a request seems to require changing one of these files, ask the user
+to clarify. Almost every such request can be solved by composing
+existing components differently.
+
+## Composition pattern
+
+```tsx
+// Good
+<Page variant="main" width="medium">
+  <PageHeader title="Settlements" description="Today's payouts." />
+  <PageBody>
+    <Section title="By terminal">
+      <Table columns={…} rows={…} />
+    </Section>
+  </PageBody>
+</Page>
+```
+
+Read the component documentation at
+<https://flatpay-lab-ui.vercel.app/components> before introducing any
+hand-rolled UI.
