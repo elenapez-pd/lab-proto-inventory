@@ -10,28 +10,6 @@ it.
 
 ---
 
-## Before your first `pnpm install` (one-time per machine)
-
-The Flatpay design system ships from a private GitHub Packages registry,
-so pnpm needs a token to download it. This is a one-time setup — once
-done, every Flatpay prototype on this machine just works.
-
-1. Generate a GitHub Personal Access Token (classic) with **`read:packages`**
-   scope: <https://github.com/settings/tokens/new>.
-2. Add it to your `~/.npmrc` (create the file if it doesn't exist):
-
-   ```
-   //npm.pkg.github.com/:_authToken=ghp_<paste-your-token-here>
-   ```
-
-3. That's it. Now `pnpm install` works in this folder and every other
-   Flatpay prototype on this machine.
-
-If you ever see `401 Unauthorized` when installing, your token is missing
-or expired — repeat the two steps above with a fresh token.
-
----
-
 ## Three things to do
 
 ### 1. Open this folder in Cursor
