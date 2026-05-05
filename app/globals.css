@@ -2,54 +2,17 @@
 @import "@flatpay-lab/tailwind-preset";
 
 /*
- * Tell Tailwind v4's class scanner where to find @flatpay-lab/ui's source —
- * without this, utilities used inside <Button>, <StatusPill>, etc. don't get
- * emitted in the prototype's stylesheet and components render unstyled.
- * The preset can't include this directive because the path is relative to
- * THIS file's location, which only the consumer knows.
- */
-@source "../node_modules/@flatpay-lab/ui/src/**/*.{ts,tsx}";
-
-/*
- * The rest of the design system (tokens, @theme inline mappings, base
- * styles) is wired by the @flatpay-lab/tailwind-preset import above.
+ * Tell Tailwind v4's class scanner to walk the @flatpay-lab/ui package
+ * so utilities used inside <Button>, <StatusPill>, etc. land in the
+ * compiled CSS. The bare-package-name form is Tailwind v4's canonical
+ * way to opt a node_modules package back into scanning — the older
+ * relative-glob form (../node_modules/@flatpay-lab/ui/...) is silently
+ * ignored even though the path resolves.
  *
- * The prototype-side font wiring stays here: app/fonts.ts uses
- * next/font/local to expose --font-display, --font-sans, and --font-mono,
- * which the preset's @theme block consumes by name.
+ * Tokens, @theme mappings, html/body resets, the .eyebrow utility, and
+ * font-mono tabular-nums are all wired by @flatpay-lab/tailwind-preset.
+ * The prototype-side font wiring lives in app/fonts.ts (next/font/local
+ * exposes --font-display / --font-sans / --font-mono, which the preset's
+ * @theme block consumes by name).
  */
-
-html,
-body {
-  background: var(--background);
-  color: var(--foreground);
-}
-
-* {
-  border-color: var(--border);
-}
-
-.font-mono,
-[class*="font-mono"] {
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum";
-}
-
-/* .eyebrow — short ALL-CAPS section labels. Matches the Flatpay system. */
-.eyebrow {
-  font-family: var(--font-sans);
-  font-weight: 600;
-  font-size: 0.6875rem;
-  line-height: 1;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.eyebrow-lg {
-  font-family: var(--font-sans);
-  font-weight: 600;
-  font-size: 0.8125rem;
-  line-height: 1;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
+@source "@flatpay-lab/ui";
