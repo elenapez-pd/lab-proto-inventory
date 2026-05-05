@@ -108,6 +108,32 @@ For interactive surfaces, **prefer the Modal and Drawer components**
 over hand-rolled overlays. They handle focus trap, scroll lock, and
 return-focus-on-close correctly.
 
+## Patterns: use them, don't reinvent them
+
+Before building any composite UI — a filter rail, a settings page, a
+dashboard layout — **read the relevant pattern doc first**:
+
+- Filters / search / column toggle → https://flatpay-lab-ui.vercel.app/patterns/filters
+- All other patterns → https://flatpay-lab-ui.vercel.app/patterns
+
+Patterns are the canonical, designed-and-shipped composition of
+multiple components for a recurring problem. The system exposes the
+exact components the pattern expects you to use. **Do not** assemble
+your own version from raw primitives.
+
+Concrete example — **filters**: the canonical pattern uses
+`FilterBar` (desktop), `MobileFilterBar` + `FilterDrawer` (mobile),
+and `ColumnsMenu` from `@flatpay-lab/ui`, plus `useMediaQuery` from
+`@flatpay-lab/ui/hooks`. **Don't** build a chevron-prev/next stepper
++ a free-floating `Select` + a separate `MenuTrigger` for column
+toggles — that loses the search field, the applied-filter chip
+strip, the mobile bottom-sheet, and every keyboard-shortcut the real
+pattern wires.
+
+If the pattern doc on flatpay-lab-ui.vercel.app describes a
+composition different from what you'd build by reflex, **follow the
+doc**, even if your reflex version is shorter.
+
 ---
 
 ## What you can change
@@ -117,8 +143,20 @@ return-focus-on-close correctly.
 
 ## What you must NOT change
 
+- **`app/layout.tsx`** — the brand-font wiring lives here. The local
+  `./fonts` import (founders + interTight + martianMono) and the
+  `next/font/google` Material Symbols loader are intentional. Do not
+  swap the local `./fonts` import for `@flatpay-lab/ui/fonts` — the
+  published package only exposes Inter Tight + Martian Mono; Founders
+  Grotesk Condensed (the display H1 font) is local-only because it's
+  brand-licensed.
 - **`app/fonts.ts`** or anything in `app/fonts/` — the brand fonts are pinned.
-- **`app/globals.css`** — the design tokens are wired through; don't override them.
+- **`app/globals.css`** — design tokens, `@source` paths, and the
+  Material Symbols icon-font CSS rule are wired here. Don't change the
+  `@source` line; the form `@source "../node_modules/@flatpay-lab/ui"`
+  is required (Tailwind v4 silently drops paths matching the
+  `.gitignore` `dist/` entry, so do NOT point at a path containing
+  `/dist/`).
 - **`next.config.ts`**, **`postcss.config.mjs`**, **`tsconfig.json`** — leave them alone unless the user explicitly asks you to change build behaviour.
 - **The `package.json` dependencies on `@flatpay-lab/ui`, `next`, `react`, or `react-dom`** — these are pinned to versions tested against the system.
 

@@ -45,10 +45,35 @@ decisions.**
 - **No drop shadows on rounded rectangles** as a stand-in for design.
 - **No new fonts**, no overridden colours, no dark mode.
 
+### Patterns — use them, don't reinvent them
+
+Before assembling any composite UI (filter rail, settings page,
+dashboard layout, etc.), read the relevant pattern doc:
+
+- Filters → https://flatpay-lab-ui.vercel.app/patterns/filters
+- Index → https://flatpay-lab-ui.vercel.app/patterns
+
+Patterns expose the exact components the system expects you to use.
+For filters, that's `FilterBar` / `FilterDrawer` / `MobileFilterBar` /
+`ColumnsMenu` from `@flatpay-lab/ui`, plus `useMediaQuery` from
+`@flatpay-lab/ui/hooks`. **Do not** roll your own chevron stepper +
+free-floating `Select` + separate `MenuTrigger` for column toggles —
+that's a known anti-pattern that loses the canonical search field,
+chip strip, bottom-sheet, and keyboard shortcuts.
+
+If your reflex version is shorter than the documented pattern, follow
+the doc anyway.
+
 ### Don't touch
 
+- `app/layout.tsx` — wires the brand fonts (Founders, Inter Tight,
+  Martian Mono) from local `./fonts` plus Material Symbols Outlined
+  via `next/font/google`. Don't swap `./fonts` for
+  `@flatpay-lab/ui/fonts` — the published package only exposes Inter
+  Tight + Martian Mono.
 - `app/fonts.ts` and `app/fonts/`
-- `app/globals.css`
+- `app/globals.css` — keep the `@source "../node_modules/@flatpay-lab/ui"`
+  line as-is; pointing at `/dist` makes Tailwind v4 silently drop it.
 - `next.config.ts`, `postcss.config.mjs`, `tsconfig.json`
 - The pinned dependency versions in `package.json`
 
