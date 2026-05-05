@@ -2,12 +2,17 @@
 @import "@flatpay-lab/tailwind-preset";
 
 /*
- * Tell Tailwind v4's class scanner to walk the @flatpay-lab/ui package
- * so utilities used inside <Button>, <StatusPill>, etc. land in the
- * compiled CSS. The bare-package-name form is Tailwind v4's canonical
- * way to opt a node_modules package back into scanning — the older
- * relative-glob form (../node_modules/@flatpay-lab/ui/...) is silently
- * ignored even though the path resolves.
+ * Tell Tailwind v4 to scan the @flatpay-lab/ui package for class names
+ * used inside <Button>, <StatusPill>, etc. so they land in the
+ * compiled CSS.
+ *
+ * Important: point at the package ROOT, NOT at /dist. Tailwind v4
+ * silently filters paths that match the project's .gitignore, and
+ * `dist/` is a non-anchored entry in the gitignore so any path
+ * containing `/dist/` (anywhere — including node_modules) gets
+ * stripped. Pointing at the package root sidesteps the filter and
+ * Tailwind walks the directory recursively.
+ * (Confirmed by tailwindlabs/tailwindcss#16669.)
  *
  * Tokens, @theme mappings, html/body resets, the .eyebrow utility, and
  * font-mono tabular-nums are all wired by @flatpay-lab/tailwind-preset.
@@ -15,4 +20,4 @@
  * exposes --font-display / --font-sans / --font-mono, which the preset's
  * @theme block consumes by name).
  */
-@source "@flatpay-lab/ui";
+@source "../node_modules/@flatpay-lab/ui";
