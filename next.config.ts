@@ -3,13 +3,10 @@ import type { NextConfig } from "next";
 /**
  * Flatpay prototype starter — Next.js config.
  *
- * `@flatpay-lab/ui` ships TypeScript source directly from public npm
- * (no build step yet). Next needs `transpilePackages` to
- * compile it on the way in. Once the package gains a proper build step
- * that publishes JS + `.d.ts`, this entry can be removed.
+ * `@flatpay-dk/ui` ships pre-built JS + `.d.ts` from GitHub Packages, so
+ * Next picks it up as a regular ESM dependency. No `transpilePackages`
+ * entry needed.
  */
-const config: NextConfig = {
-  transpilePackages: ["@flatpay-lab/ui"],
-};
+const config: NextConfig = {};
 
 export default config;

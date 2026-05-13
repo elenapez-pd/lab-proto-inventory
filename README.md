@@ -10,6 +10,45 @@ it.
 
 ---
 
+## First-time setup (once, ever)
+
+The Flatpay design system lives in a private package registry on
+GitHub. You need to tell your computer where to find it and prove
+you're allowed to install it. **You only do this once.** Every future
+prototype works without redoing it.
+
+### 1. Make a personal access token
+
+- Go to <https://github.com/settings/personal-access-tokens/new>.
+- Fill in:
+  - **Token name**: `flatpay-dk-pkg-read`
+  - **Resource owner**: `FLATPAY-DK`
+  - **Expiration**: 366 days
+  - **Repository access**: "All repositories"
+  - **Permissions → Repositories → Packages**: Read-only
+- Click **Generate token and request access**.
+- A FLATPAY-DK org admin has to approve the request before the token
+  works. Ping `#flatpay-lab` in Slack and someone will help.
+- Once approved, copy the token (the `github_pat_...` string). Keep it
+  somewhere safe — you can't view it again.
+
+### 2. Tell your computer about the token
+
+Open Terminal and run:
+
+```bash
+npm login --scope=@flatpay-dk --registry=https://npm.pkg.github.com
+```
+
+- **Username**: your GitHub username (e.g. `derekfidler`)
+- **Password**: paste the token from step 1
+- **Email**: your work email
+
+That's it. The setting is now saved in your home folder; every
+prototype you ever clone after this just works.
+
+---
+
 ## Three things to do
 
 ### 1. Open this folder in Cursor

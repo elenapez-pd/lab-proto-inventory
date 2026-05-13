@@ -20,7 +20,7 @@ decisions.**
 
 ### Always
 
-- Import from `@flatpay/ui` for every UI primitive. `Button`, `Card`,
+- Import from `@flatpay-dk/ui` for every UI primitive. `Button`, `Card`,
   `Page`, `PageHeader`, `Section`, `Table`, `StatusPill`, `Faq`, `Modal`,
   `TextField`, `MoneyField`, `Search`, `DatePicker`, `TimePicker`, etc.
 - Use the typed form-field wrappers (`MoneyField`, `EmailField`,
@@ -55,8 +55,8 @@ dashboard layout, etc.), read the relevant pattern doc:
 
 Patterns expose the exact components the system expects you to use.
 For filters, that's `FilterBar` / `FilterDrawer` / `MobileFilterBar` /
-`ColumnsMenu` from `@flatpay-lab/ui`, plus `useMediaQuery` from
-`@flatpay-lab/ui/hooks`. **Do not** roll your own chevron stepper +
+`ColumnsMenu` from `@flatpay-dk/ui`, plus `useMediaQuery` from
+`@flatpay-dk/ui/hooks`. **Do not** roll your own chevron stepper +
 free-floating `Select` + separate `MenuTrigger` for column toggles —
 that's a known anti-pattern that loses the canonical search field,
 chip strip, bottom-sheet, and keyboard shortcuts.
@@ -69,10 +69,10 @@ the doc anyway.
 - `app/layout.tsx` — wires the brand fonts (Founders, Inter Tight,
   Martian Mono) from local `./fonts` plus Material Symbols Outlined
   via `next/font/google`. Don't swap `./fonts` for
-  `@flatpay-lab/ui/fonts` — the published package only exposes Inter
+  `@flatpay-dk/ui/fonts` — the published package only exposes Inter
   Tight + Martian Mono.
 - `app/fonts.ts` and `app/fonts/`
-- `app/globals.css` — keep the `@source "../node_modules/@flatpay-lab/ui"`
+- `app/globals.css` — keep the `@source "../node_modules/@flatpay-dk/ui"`
   line as-is; pointing at `/dist` makes Tailwind v4 silently drop it.
 - `next.config.ts`, `postcss.config.mjs`, `tsconfig.json`
 - The pinned dependency versions in `package.json`

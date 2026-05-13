@@ -6,7 +6,7 @@ The full set of agent instructions for this prototype lives in
 The TL;DR for Claude Code specifically:
 
 - This is a Flatpay prototype. **Compose existing components from
-  `@flatpay-lab/ui` rather than hand-rolling new visual primitives.**
+  `@flatpay-dk/ui` rather than hand-rolling new visual primitives.**
 - The user is most likely a designer or PM. They describe what they want
   in plain English; you build it. Don't ask them about visual style —
   the system handles it.

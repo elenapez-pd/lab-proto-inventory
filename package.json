@@ -10,8 +10,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@flatpay-lab/ui": "^1.0.0",
-    "@flatpay-lab/tailwind-preset": "^1.0.0",
+    "@flatpay-dk/ui": "^1.0.0",
+    "@flatpay-dk/tailwind-preset": "^1.0.0",
     "next": "^16.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"

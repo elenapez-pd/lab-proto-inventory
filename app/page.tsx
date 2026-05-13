@@ -1,5 +1,5 @@
 import { execSync } from "node:child_process";
-import { Button, StatusPill } from "@flatpay-lab/ui";
+import { Button, StatusPill } from "@flatpay-dk/ui";
 
 /**
  * The placeholder homepage. Once you start prompting the AI, replace this
@@ -8,7 +8,7 @@ import { Button, StatusPill } from "@flatpay-lab/ui";
  * What this page proves:
  *   • The Flatpay design system is wired (the H1 below is Founders Grotesk,
  *     the body is Inter Tight, the eyebrow is set in the system style).
- *   • Buttons, status pills, and other components from @flatpay-lab/ui work
+ *   • Buttons, status pills, and other components from @flatpay-dk/ui work
  *     out of the box — no extra setup.
  *   • The colour, spacing, and radius tokens are live.
  *
@@ -157,7 +157,7 @@ export default function Home() {
         <p className="eyebrow text-muted-foreground">Tip</p>
         <p className="mt-3 text-base leading-relaxed text-foreground/85">
           If the AI ever generates a component that doesn&apos;t come from{" "}
-          <code className="font-mono text-[14px]">@flatpay-lab/ui</code>, ask
+          <code className="font-mono text-[14px]">@flatpay-dk/ui</code>, ask
           it to use the Flatpay equivalent instead. The full catalog is at{" "}
           <a
             href="https://flatpay-lab-ui.vercel.app"
