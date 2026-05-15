@@ -139,7 +139,7 @@ doc**, even if your reflex version is shorter.
 ## What you can change
 
 - **Anything inside `app/`** (the prototype's pages and routes).
-- **`flatpay.json`** — update `name`, `description`, `tags`, `status`, `screenshots` as the prototype evolves. Don't change `slug` after the first commit; it's the URL key.
+- **`flatpay.json`** — update `name`, `description`, `tags`, `status`, `screenshots` as the prototype evolves. The browser tab title is derived from `name` (default `"Untitled prototype"` → `"Flatpay Prototype"`; any other value → `"{name} - Flatpay"`), and the meta description is derived from `description`. Don't change `slug` after the first commit; it's the URL key.
 
 ## What you must NOT change
 
@@ -149,7 +149,12 @@ doc**, even if your reflex version is shorter.
   swap the local `./fonts` import for `@flatpay-dk/ui/fonts` — the
   published package only exposes Inter Tight + Martian Mono; Founders
   Grotesk Condensed (the display H1 font) is local-only because it's
-  brand-licensed.
+  brand-licensed. The `metadata` export reads `title` and `description`
+  from `flatpay.json` — leave that wiring alone; update `flatpay.json`
+  instead.
+- **`app/icon.svg`** — the Flatpay marque used as the browser favicon.
+  Next.js App Router picks it up via the file-based icon convention.
+  Leave it in place; don't add a `<link rel="icon">` to `layout.tsx`.
 - **`app/fonts.ts`** or anything in `app/fonts/` — the brand fonts are pinned.
 - **`app/globals.css`** — design tokens, `@source` paths, and the
   Material Symbols icon-font CSS rule are wired here. Don't change the

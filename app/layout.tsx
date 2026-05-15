@@ -1,10 +1,18 @@
 import type { Metadata } from "next";
 import { founders, interTight, martianMono } from "./fonts";
+import manifest from "../flatpay.json";
 import "./globals.css";
 
+// Title derives from flatpay.json.name. Default "Untitled prototype" renders
+// as "Flatpay Prototype"; any other name renders as "{name} - Flatpay".
+const prototypeTitle =
+  manifest.name === "Untitled prototype"
+    ? "Flatpay Prototype"
+    : `${manifest.name} - Flatpay`;
+
 export const metadata: Metadata = {
-  title: "Flatpay prototype",
-  description: "An experiment built with the Flatpay design system.",
+  title: prototypeTitle,
+  description: manifest.description,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
