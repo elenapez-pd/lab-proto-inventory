@@ -1,9 +1,9 @@
 {
-  "$schema": "https://flatpay-lab.vercel.app/schemas/manifest.json",
-  "name": "Untitled prototype",
-  "slug": "untitled-prototype",
-  "description": "Replace this with a one-sentence summary of what you're prototyping. The Flatpay Lab directory shows this under the prototype's name.",
-  "status": "idea",
+  "$schema": "https://prototypes.flatpay.dev/schemas/manifest.json",
+  "name": "Starter",
+  "slug": "starter",
+  "description": "Blank canvas — the starting point cloned for every Flatpay prototype. Lives in the directory as a reference for what the design system looks like out of the box.",
+  "status": "demo-ready",
   "risk": "low",
   "dataClass": "internal",
   "allowedEnvs": ["local", "preview"],
@@ -12,7 +12,7 @@
     "name": "claude-opus-4-7"
   },
   "owner": {
-    "githubLogin": "your-github-handle"
+    "githubLogin": "derekfidler"
   },
   "tags": [],
   "launch": {
