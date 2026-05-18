@@ -1,3 +1,11 @@
+---
+name: Starter
+creator: derekfidler
+created: 2026-05-04
+repo: https://github.com/FLATPAY-DK/lab-proto-starter
+preview: https://lab-starter-seven.vercel.app
+---
+
 # Your Flatpay prototype
 
 This is a brand-new Flatpay prototype, ready to build with Claude Code.
@@ -94,6 +102,10 @@ see the page update in your browser.
 - **`flatpay.json`** — change the `name`, `description`, and `tags` to
   match what you're actually building. The browser tab title is derived
   from `name`, so updating it here updates the tab too.
+- **README front-matter (top of this file)** — mirrors a few
+  `flatpay.json` fields so `prototypes.flatpay.dev` can list this
+  prototype. If you change `name` or `previewUrl` in `flatpay.json`,
+  update the matching field here too.
 - **Anything inside `app/`** — this is your prototype. Talk to Claude
   to change it.
 
