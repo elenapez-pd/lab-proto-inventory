@@ -14,7 +14,7 @@
   "owner": {
     "githubLogin": "derekfidler"
   },
-  "previewUrl": "https://lab-starter-seven.vercel.app",
+  "previewUrl": "https://lab-proto-starter.flatpay.dev",
   "tags": [],
   "launch": {
     "install": "pnpm install",
