@@ -13,7 +13,7 @@ The TL;DR for Claude Code specifically:
 - Don't touch `app/fonts.ts`, `app/fonts/`, `app/globals.css`,
   `next.config.ts`, `postcss.config.mjs`, or `tsconfig.json` without
   explicit permission.
-- Component reference: <https://flatpay-lab-ui.vercel.app/components>.
+- Component reference: <https://design.flatpay.dev/components>.
 
 See `AGENTS.md` for the canonical rules — typography, colour, forbidden
 patterns, what to compose with.

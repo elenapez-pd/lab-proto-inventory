@@ -34,7 +34,7 @@ The catalog of available components includes (non-exhaustive):
 - **Tables**: `Table`, `EditableTable`
 - **Brand**: `FlatpayLogo`, `FlatpayMarque`
 
-Every component is documented at <https://flatpay-lab-ui.vercel.app/components>. If you're unsure which to use, check the docs — they include props, anatomy, and best practices for each one.
+Every component is documented at <https://design.flatpay.dev/components>. If you're unsure which to use, check the docs — they include props, anatomy, and best practices for each one.
 
 ---
 
@@ -113,8 +113,8 @@ return-focus-on-close correctly.
 Before building any composite UI — a filter rail, a settings page, a
 dashboard layout — **read the relevant pattern doc first**:
 
-- Filters / search / column toggle → https://flatpay-lab-ui.vercel.app/patterns/filters
-- All other patterns → https://flatpay-lab-ui.vercel.app/patterns
+- Filters / search / column toggle → https://design.flatpay.dev/patterns/filters
+- All other patterns → https://design.flatpay.dev/patterns
 
 Patterns are the canonical, designed-and-shipped composition of
 multiple components for a recurring problem. The system exposes the
@@ -130,7 +130,7 @@ toggles — that loses the search field, the applied-filter chip
 strip, the mobile bottom-sheet, and every keyboard-shortcut the real
 pattern wires.
 
-If the pattern doc on flatpay-lab-ui.vercel.app describes a
+If the pattern doc on design.flatpay.dev describes a
 composition different from what you'd build by reflex, **follow the
 doc**, even if your reflex version is shorter.
 
@@ -174,9 +174,9 @@ request can be solved by composing existing components differently.
 ## When in doubt
 
 1. Read the relevant component's documentation page at
-   `https://flatpay-lab-ui.vercel.app/components/<group>/<component>`.
+   `https://design.flatpay.dev/components/<group>/<component>`.
 2. Look at the seeded prototypes in the directory at
-   `https://flatpay-lab.vercel.app/` for examples of what good looks like.
+   `https://prototypes.flatpay.dev/` for examples of what good looks like.
 3. Ask the user to clarify scope rather than invent visual choices.
 
 The system is opinionated for a reason. Trust it.

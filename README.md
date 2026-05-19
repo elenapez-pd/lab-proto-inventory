@@ -128,6 +128,5 @@ differently. Ask it for that first.
 
 ## Where to find help
 
-- **Component catalog**: <https://fp-lab-ui.vercel.app/components>
+- **Component catalog**: <https://design.flatpay.dev/components>
   — every component Claude can use, with examples.
-- **Stuck?** Ping `#flatpay-lab` in Slack. Someone will help.
