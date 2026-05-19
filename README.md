@@ -3,7 +3,7 @@ name: Starter
 creator: derekfidler
 created: 2026-05-04
 repo: https://github.com/FLATPAY-DK/lab-proto-starter
-preview: https://lab-starter-seven.vercel.app
+preview: https://lab-proto-starter.flatpay.dev
 ---
 
 # Your Flatpay prototype
@@ -82,6 +82,19 @@ pnpm dev
 
 You'll see a link to `http://localhost:3002`. Click it. The placeholder
 page proves the design system is working.
+
+**Optional — start on the freshest design system.** The starter pins
+`@flatpay-dk/ui` and `@flatpay-dk/tailwind-preset` to whatever was
+current when it was last updated. To grab the latest of both before
+you build, run:
+
+```bash
+pnpm bootstrap
+```
+
+This rewrites the version ranges in `package.json` and refreshes the
+lockfile. Renovate keeps the starter itself current, so you usually
+don't need this — but it's there if you want bleeding-edge.
 
 ### 3. Tell Claude what to build
 

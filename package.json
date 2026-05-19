@@ -7,7 +7,8 @@
     "dev": "next dev --turbopack --port 3002",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "bootstrap": "pnpm up --latest @flatpay-dk/ui @flatpay-dk/tailwind-preset"
   },
   "dependencies": {
     "@flatpay-dk/ui": "^3.0.0",
