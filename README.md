@@ -117,8 +117,9 @@ see the page update in your browser.
   from `name`, so updating it here updates the tab too.
 - **README front-matter (top of this file)** — mirrors a few
   `flatpay.json` fields so `prototypes.flatpay.dev` can list this
-  prototype. If you change `name` or `previewUrl` in `flatpay.json`,
-  update the matching field here too.
+  prototype. The `preview:` field is auto-synced from
+  `flatpay.json`'s `previewUrl` on every `pnpm build` (including
+  Vercel deploys) — don't edit it by hand.
 - **Anything inside `app/`** — this is your prototype. Talk to Claude
   to change it.
 
