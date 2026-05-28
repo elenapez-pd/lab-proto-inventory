@@ -3,7 +3,7 @@ name: Starter
 creator: derekfidler
 created: 2026-05-04
 repo: https://github.com/FLATPAY-DK/lab-proto-starter
-preview: https://lab-proto-starter.flatpay.dev
+preview: https://starter.prototypes.flatpay.dev
 ---
 
 # Your Flatpay prototype
@@ -114,7 +114,11 @@ see the page update in your browser.
 
 - **`flatpay.json`** — change the `name`, `description`, and `tags` to
   match what you're actually building. The browser tab title is derived
-  from `name`, so updating it here updates the tab too.
+  from `name`, so updating it here updates the tab too. Set `previewUrl`
+  to `https://<slug>.prototypes.flatpay.dev` — every prototype publishes
+  to a subdomain of `prototypes.flatpay.dev`, matching its `slug`. DNS
+  is already wildcarded, so adding the domain to the Vercel project is
+  the only extra step.
 - **README front-matter (top of this file)** — mirrors a few
   `flatpay.json` fields so `prototypes.flatpay.dev` can list this
   prototype. The `preview:` field is auto-synced from
