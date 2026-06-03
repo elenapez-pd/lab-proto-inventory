@@ -12,11 +12,11 @@ importers:
   .:
     dependencies:
       '@flatpay-dk/tailwind-preset':
-        specifier: ^7.0.0
-        version: 7.0.0(@flatpay-dk/ui@6.0.0(next@16.2.6(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react-dom@19.2.6(react@19.2.6))(react@19.2.6))
+        specifier: ^10.0.0
+        version: 10.0.0(@flatpay-dk/ui@6.3.0(next@16.2.6(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react-dom@19.2.6(react@19.2.6))(react@19.2.6))
       '@flatpay-dk/ui':
-        specifier: ^6.0.0
-        version: 6.0.0(next@16.2.6(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+        specifier: ^6.3.0
+        version: 6.3.0(next@16.2.6(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       next:
         specifier: ^16.0.0
         version: 16.2.6(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
@@ -55,13 +55,13 @@ packages:
   '@emnapi/runtime@1.10.0':
     resolution: {integrity: sha512-ewvYlk86xUoGI0zQRNq/mC+16R1QeDlKQy21Ki3oSYXNgLb45GV1P6A0M+/s6nyCuNDqe5VpaY84BzXGwVbwFA==}
 
-  '@flatpay-dk/tailwind-preset@7.0.0':
-    resolution: {integrity: sha512-MsblUonzL1pBlk2kvfBXak3App0YotFGxc0BWYrIPivfeF9PeITArKZ7sszJk7wAAnkpg5WdNuu8bjnBnSxDIg==, tarball: https://npm.pkg.github.com/download/@flatpay-dk/tailwind-preset/7.0.0/f22f3e41fe416b16844614720115f6f66a040fb8}
+  '@flatpay-dk/tailwind-preset@10.0.0':
+    resolution: {integrity: sha512-5HQHnWCMtS99lvjgQWjC/7hhYfUIxsFmSTQkmDVeZTRfMHr5prZ558ASgXe6uos9LJnf90QXg+qp5AEB6PZeTw==, tarball: https://npm.pkg.github.com/download/@flatpay-dk/tailwind-preset/10.0.0/972fb3aaa791a0186816f1e9fd72ed22d44d326e}
     peerDependencies:
-      '@flatpay-dk/ui': 6.0.0
+      '@flatpay-dk/ui': 6.3.0
 
-  '@flatpay-dk/ui@6.0.0':
-    resolution: {integrity: sha512-Q9fyh9iSlOgQzS5k5uockKP56jCXCwckmMN83VRdT+7KdZuoofbdluM5vGZzVzb2T3nlbI87pMaTwOZk1H+irg==, tarball: https://npm.pkg.github.com/download/@flatpay-dk/ui/6.0.0/0239bc9791e3aab7ebe06c705cb9e3e01610b33b}
+  '@flatpay-dk/ui@6.3.0':
+    resolution: {integrity: sha512-/pm+NkqdjZexZgtTPx7DqTJUyCWFWzmyrmQO3dPi0DXeBlEu4tS+ojv7l4QTTgF+9+ghbXTanwAmk0XZ41d2bA==, tarball: https://npm.pkg.github.com/download/@flatpay-dk/ui/6.3.0/d4fdef81d739260c2ba6d40b779f901f4b6c3d3c}
     peerDependencies:
       next: ^15.0.0 || ^16.0.0
       react: ^18.0.0 || ^19.0.0
@@ -651,11 +651,11 @@ snapshots:
       tslib: 2.8.1
     optional: true
 
-  '@flatpay-dk/tailwind-preset@7.0.0(@flatpay-dk/ui@6.0.0(next@16.2.6(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react-dom@19.2.6(react@19.2.6))(react@19.2.6))':
+  '@flatpay-dk/tailwind-preset@10.0.0(@flatpay-dk/ui@6.3.0(next@16.2.6(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react-dom@19.2.6(react@19.2.6))(react@19.2.6))':
     dependencies:
-      '@flatpay-dk/ui': 6.0.0(next@16.2.6(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+      '@flatpay-dk/ui': 6.3.0(next@16.2.6(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
 
-  '@flatpay-dk/ui@6.0.0(next@16.2.6(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)':
+  '@flatpay-dk/ui@6.3.0(next@16.2.6(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)':
     dependencies:
       class-variance-authority: 0.7.1
       clsx: 2.1.1
