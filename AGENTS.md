@@ -1,18 +1,18 @@
 # Building a Flatpay prototype
 
-This is a Flatpay prototype — a small Next.js app meant to demonstrate a
-new product idea using **Flatpay's design system**. The person you're
-working with is most likely a designer or PM who is non-technical: they
-will describe what they want, you build it. Treat their plain-English
-prompts as the spec.
+This is a Flatpay **portal** prototype — a small Next.js app meant to
+demonstrate a new portal or merchant-facing product idea using
+**Flatpay's portal design system**. The person you're working with is
+most likely a designer or PM who is non-technical: they will describe
+what they want, you build it. Treat their plain-English prompts as the spec.
 
 > **The cardinal rule:** every visual choice is already decided by the
-> design system. Compose existing components from `@flatpay-dk/ui` — never
+> design system. Compose existing components from `@flatpay-dk/portal-ui` — never
 > hand-roll new visual primitives, never override colours, never
 > introduce new fonts.
 
 If a request seems to require a component that doesn't exist in
-`@flatpay-dk/ui`, ask the user before building it from scratch — there's
+`@flatpay-dk/portal-ui`, ask the user before building it from scratch — there's
 almost always an existing component that fits.
 
 ---
@@ -22,7 +22,7 @@ almost always an existing component that fits.
 Everything you need is already imported via a single workspace package.
 
 ```tsx
-import { Button, StatusPill, Card, Faq, /* … */ } from "@flatpay-dk/ui";
+import { Button, StatusPill, Card, Faq, /* … */ } from "@flatpay-dk/portal-ui";
 ```
 
 The catalog of available components includes (non-exhaustive):
@@ -123,8 +123,8 @@ your own version from raw primitives.
 
 Concrete example — **filters**: the canonical pattern uses
 `FilterBar` (desktop), `MobileFilterBar` + `FilterDrawer` (mobile),
-and `ColumnsMenu` from `@flatpay-dk/ui`, plus `useMediaQuery` from
-`@flatpay-dk/ui/hooks`. **Don't** build a chevron-prev/next stepper
+and `ColumnsMenu` from `@flatpay-dk/portal-ui`, plus `useMediaQuery` from
+`@flatpay-dk/portal-ui/hooks`. **Don't** build a chevron-prev/next stepper
 + a free-floating `Select` + a separate `MenuTrigger` for column
 toggles — that loses the search field, the applied-filter chip
 strip, the mobile bottom-sheet, and every keyboard-shortcut the real
@@ -146,7 +146,7 @@ doc**, even if your reflex version is shorter.
 - **`app/layout.tsx`** — the brand-font wiring lives here. The local
   `./fonts` import (founders + interTight + martianMono) and the
   `next/font/google` Material Symbols loader are intentional. Do not
-  swap the local `./fonts` import for `@flatpay-dk/ui/fonts` — the
+  swap the local `./fonts` import for `@flatpay-dk/portal-ui/fonts` — the
   published package only exposes Inter Tight + Martian Mono; Founders
   Grotesk Condensed (the display H1 font) is local-only because it's
   brand-licensed. The `metadata` export reads `title` and `description`
@@ -158,12 +158,12 @@ doc**, even if your reflex version is shorter.
 - **`app/fonts.ts`** or anything in `app/fonts/` — the brand fonts are pinned.
 - **`app/globals.css`** — design tokens, `@source` paths, and the
   Material Symbols icon-font CSS rule are wired here. Don't change the
-  `@source` line; the form `@source "../node_modules/@flatpay-dk/ui"`
+  `@source` line; the form `@source "../node_modules/@flatpay-dk/portal-ui"`
   is required (Tailwind v4 silently drops paths matching the
   `.gitignore` `dist/` entry, so do NOT point at a path containing
   `/dist/`).
 - **`next.config.ts`**, **`postcss.config.mjs`**, **`tsconfig.json`** — leave them alone unless the user explicitly asks you to change build behaviour.
-- **The `package.json` dependencies on `@flatpay-dk/ui`, `next`, `react`, or `react-dom`** — these are pinned to versions tested against the system.
+- **The `package.json` dependencies on `@flatpay-dk/portal-ui`, `next`, `react`, or `react-dom`** — these are pinned to versions tested against the system.
 
 If the user asks for something that requires changing one of those files,
 push back and explain why. Almost every "I need to change globals.css"

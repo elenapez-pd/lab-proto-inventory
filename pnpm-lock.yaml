@@ -11,12 +11,12 @@ importers:
 
   .:
     dependencies:
+      '@flatpay-dk/portal-ui':
+        specifier: ^6.7.0
+        version: 6.7.0(next@16.2.6(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       '@flatpay-dk/tailwind-preset':
-        specifier: ^10.0.0
-        version: 10.0.0(@flatpay-dk/ui@6.3.0(next@16.2.6(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react-dom@19.2.6(react@19.2.6))(react@19.2.6))
-      '@flatpay-dk/ui':
-        specifier: ^6.3.0
-        version: 6.3.0(next@16.2.6(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+        specifier: ^14.0.0
+        version: 14.0.0(@flatpay-dk/portal-ui@6.7.0(next@16.2.6(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react-dom@19.2.6(react@19.2.6))(react@19.2.6))
       next:
         specifier: ^16.0.0
         version: 16.2.6(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
@@ -55,17 +55,20 @@ packages:
   '@emnapi/runtime@1.10.0':
     resolution: {integrity: sha512-ewvYlk86xUoGI0zQRNq/mC+16R1QeDlKQy21Ki3oSYXNgLb45GV1P6A0M+/s6nyCuNDqe5VpaY84BzXGwVbwFA==}
 
-  '@flatpay-dk/tailwind-preset@10.0.0':
-    resolution: {integrity: sha512-5HQHnWCMtS99lvjgQWjC/7hhYfUIxsFmSTQkmDVeZTRfMHr5prZ558ASgXe6uos9LJnf90QXg+qp5AEB6PZeTw==, tarball: https://npm.pkg.github.com/download/@flatpay-dk/tailwind-preset/10.0.0/972fb3aaa791a0186816f1e9fd72ed22d44d326e}
-    peerDependencies:
-      '@flatpay-dk/ui': 6.3.0
-
-  '@flatpay-dk/ui@6.3.0':
-    resolution: {integrity: sha512-/pm+NkqdjZexZgtTPx7DqTJUyCWFWzmyrmQO3dPi0DXeBlEu4tS+ojv7l4QTTgF+9+ghbXTanwAmk0XZ41d2bA==, tarball: https://npm.pkg.github.com/download/@flatpay-dk/ui/6.3.0/d4fdef81d739260c2ba6d40b779f901f4b6c3d3c}
+  '@flatpay-dk/portal-ui@6.7.0':
+    resolution: {integrity: sha512-fOt+O5z9Z0Xjh/h1y50Q7KsbnZvUQwlTEHTJRGLLNTp2Dw7xW/yCbIqRc9AmCCEnA+wnO7aez76/lQ2FlHYI5A==, tarball: https://npm.pkg.github.com/download/@flatpay-dk/portal-ui/6.7.0/fe2a8dcda16721799a895b8f0c76153a33386131}
     peerDependencies:
       next: ^15.0.0 || ^16.0.0
       react: ^18.0.0 || ^19.0.0
       react-dom: ^18.0.0 || ^19.0.0
+    peerDependenciesMeta:
+      next:
+        optional: true
+
+  '@flatpay-dk/tailwind-preset@14.0.0':
+    resolution: {integrity: sha512-VnsbGC8EmJBsBWU5k31KE3O/8xK+uJPaVBcnseCSDEbJjgRBACTpd2bjCKDbBY2uksQk9I2AAUhV79QD14Jqgg==, tarball: https://npm.pkg.github.com/download/@flatpay-dk/tailwind-preset/14.0.0/e5f91eb4493bc592d1d05bef5a1210cb4b6b7589}
+    peerDependencies:
+      '@flatpay-dk/portal-ui': 6.7.0
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -651,11 +654,7 @@ snapshots:
       tslib: 2.8.1
     optional: true
 
-  '@flatpay-dk/tailwind-preset@10.0.0(@flatpay-dk/ui@6.3.0(next@16.2.6(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react-dom@19.2.6(react@19.2.6))(react@19.2.6))':
-    dependencies:
-      '@flatpay-dk/ui': 6.3.0(next@16.2.6(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-
-  '@flatpay-dk/ui@6.3.0(next@16.2.6(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)':
+  '@flatpay-dk/portal-ui@6.7.0(next@16.2.6(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)':
     dependencies:
       class-variance-authority: 0.7.1
       clsx: 2.1.1
@@ -663,10 +662,15 @@ snapshots:
       d3-scale: 4.0.2
       d3-shape: 3.2.0
       d3-time-format: 4.1.0
-      next: 16.2.6(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       react: 19.2.6
       react-dom: 19.2.6(react@19.2.6)
       tailwind-merge: 2.6.1
+    optionalDependencies:
+      next: 16.2.6(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+
+  '@flatpay-dk/tailwind-preset@14.0.0(@flatpay-dk/portal-ui@6.7.0(next@16.2.6(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react-dom@19.2.6(react@19.2.6))(react@19.2.6))':
+    dependencies:
+      '@flatpay-dk/portal-ui': 6.7.0(next@16.2.6(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
 
   '@img/colour@1.1.0':
     optional: true

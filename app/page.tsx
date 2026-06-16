@@ -24,13 +24,13 @@ function getInstalledVersion(pkgName: string): string {
   }
 }
 
-// Count exported PascalCase declarations in @flatpay-dk/ui's types entry —
+// Count exported PascalCase declarations in @flatpay-dk/portal-ui's types entry —
 // this matches React components and compound subcomponents (Menu, MenuItem,
 // MenuSeparator, …). Hooks (lowercase) and type-only exports are skipped.
 function countComponents(): number {
   try {
     const dts = readFileSync(
-      path.join(process.cwd(), "node_modules", "@flatpay-dk/ui", "dist", "index.d.ts"),
+      path.join(process.cwd(), "node_modules", "@flatpay-dk/portal-ui", "dist", "index.d.ts"),
       "utf-8",
     );
     return dts.match(/^declare const [A-Z]\w+:/gm)?.length ?? 0;
@@ -39,13 +39,13 @@ function countComponents(): number {
   }
 }
 
-// Count unique CSS custom properties defined in @flatpay-dk/ui's tokens
+// Count unique CSS custom properties defined in @flatpay-dk/portal-ui's tokens
 // stylesheet (color, type, spacing, radius, shadow, …). The preset re-maps
 // these onto Tailwind's @theme namespace, but the base count lives here.
 function countTokens(): number {
   try {
     const css = readFileSync(
-      path.join(process.cwd(), "node_modules", "@flatpay-dk/ui", "dist", "styles", "tokens.css"),
+      path.join(process.cwd(), "node_modules", "@flatpay-dk/portal-ui", "dist", "styles", "tokens.css"),
       "utf-8",
     );
     const matches = css.match(/--[a-z][a-z0-9-]*(?=\s*:)/gi);
@@ -56,21 +56,21 @@ function countTokens(): number {
 }
 
 export default function Home() {
-  const uiVersion = getInstalledVersion("@flatpay-dk/ui");
+  const uiVersion = getInstalledVersion("@flatpay-dk/portal-ui");
   const presetVersion = getInstalledVersion("@flatpay-dk/tailwind-preset");
   const componentCount = countComponents();
   const tokenCount = countTokens();
 
   return (
     <main className="mx-auto max-w-4xl px-6 pt-16 pb-24 sm:px-8 sm:pt-24">
-      <p className="eyebrow text-muted-foreground">A new Flatpay prototype</p>
+      <p className="eyebrow text-muted-foreground">A new Flatpay portal prototype</p>
       <h1 className="mt-4 font-display uppercase text-[clamp(2.5rem,1.6rem+3vw,4.5rem)] font-bold leading-[0.95] tracking-tight">
         You&apos;re ready to build.
       </h1>
       <p className="mt-6 max-w-[55ch] text-lg leading-relaxed text-foreground/80">
-        The Flatpay design system is live in this app. Tell Claude Code what
-        you want — a settlements dashboard, a capital onboarding flow, a
-        refund modal — and it will compose it from the system&apos;s components.
+        The Flatpay portal design system is live in this app. Tell Claude Code
+        what you want — a settlements dashboard, a capital onboarding flow, a
+        refund modal — and it will compose it from the portal components.
       </p>
 
       <section className="mt-10">
@@ -106,7 +106,7 @@ export default function Home() {
         <p className="eyebrow text-muted-foreground">Tip</p>
         <p className="mt-3 text-base leading-relaxed text-foreground/85">
           If Claude ever generates a component that doesn&apos;t come from{" "}
-          <code className="font-mono text-[14px]">@flatpay-dk/ui</code>, ask
+          <code className="font-mono text-[14px]">@flatpay-dk/portal-ui</code>, ask
           it to use the Flatpay equivalent instead. The full catalog is at{" "}
           <a
             href="https://fp-lab-ui.vercel.app"
@@ -123,7 +123,7 @@ export default function Home() {
       <footer className="mt-12 border-t pt-6">
         <p className="eyebrow text-muted-foreground">Installed</p>
         <p className="mt-2 font-mono text-xs text-foreground/60">
-          @flatpay-dk/ui v{uiVersion} · @flatpay-dk/tailwind-preset v{presetVersion}
+          @flatpay-dk/portal-ui v{uiVersion} · @flatpay-dk/tailwind-preset v{presetVersion}
         </p>
         <p className="mt-1 font-mono text-xs text-foreground/60">
           {componentCount} components · {tokenCount} tokens

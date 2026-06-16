@@ -1,5 +1,5 @@
 {
-  "name": "lab-proto-starter",
+  "name": "lab-proto-portalStarter",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -9,11 +9,11 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "bootstrap": "pnpm up --latest @flatpay-dk/ui @flatpay-dk/tailwind-preset"
+    "bootstrap": "pnpm up --latest @flatpay-dk/portal-ui @flatpay-dk/tailwind-preset"
   },
   "dependencies": {
-    "@flatpay-dk/tailwind-preset": "^10.0.0",
-    "@flatpay-dk/ui": "^6.3.0",
+    "@flatpay-dk/portal-ui": "^6.7.0",
+    "@flatpay-dk/tailwind-preset": "^14.0.0",
     "next": "^16.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"

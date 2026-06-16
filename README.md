@@ -1,8 +1,8 @@
 ---
-name: Starter
+name: Portal Starter
 creator: derekfidler
 created: 2026-05-04
-repo: https://github.com/FLATPAY-DK/lab-proto-starter
+repo: https://github.com/FLATPAY-DK/lab-proto-portalStarter
 preview: https://starter.prototypes.flatpay.dev
 ---
 
@@ -84,7 +84,7 @@ You'll see a link to `http://localhost:3002`. Click it. The placeholder
 page proves the design system is working.
 
 **Optional — start on the freshest design system.** The starter pins
-`@flatpay-dk/ui` and `@flatpay-dk/tailwind-preset` to whatever was
+`@flatpay-dk/portal-ui` and `@flatpay-dk/tailwind-preset` to whatever was
 current when it was last updated. To grab the latest of both before
 you build, run:
 
