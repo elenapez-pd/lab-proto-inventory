@@ -1,12 +1,12 @@
-# Building a Flatpay prototype (Claude Code)
+# Building a Flatpay portal prototype (Claude Code)
 
 The full set of agent instructions for this prototype lives in
 [`AGENTS.md`](./AGENTS.md). Read it before generating any UI.
 
 The TL;DR for Claude Code specifically:
 
-- This is a Flatpay prototype. **Compose existing components from
-  `@flatpay-dk/ui` rather than hand-rolling new visual primitives.**
+- This is a Flatpay **portal** prototype. **Compose existing components from
+  `@flatpay-dk/portal-ui` rather than hand-rolling new visual primitives.**
 - The user is most likely a designer or PM. They describe what they want
   in plain English; you build it. Don't ask them about visual style —
   the system handles it.

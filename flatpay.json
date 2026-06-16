@@ -1,8 +1,8 @@
 {
   "$schema": "https://prototypes.flatpay.dev/schemas/manifest.json",
-  "name": "Starter",
-  "slug": "starter",
-  "description": "Blank canvas — the starting point cloned for every Flatpay prototype. Lives in the directory as a reference for what the design system looks like out of the box.",
+  "name": "Portal Starter",
+  "slug": "portal-starter",
+  "description": "Blank canvas — the starting point cloned for every Flatpay portal prototype. Wires the @flatpay-dk/portal-ui design system and all brand fonts out of the box.",
   "status": "demo-ready",
   "risk": "low",
   "dataClass": "internal",
@@ -14,7 +14,7 @@
   "owner": {
     "githubLogin": "derekfidler"
   },
-  "previewUrl": "https://starter.prototypes.flatpay.dev",
+  "previewUrl": "https://portal-starter.prototypes.flatpay.dev",
   "tags": [],
   "launch": {
     "install": "pnpm install",
