@@ -12,18 +12,18 @@
     "bootstrap": "pnpm up --latest @flatpay-dk/portal-ui @flatpay-dk/tailwind-preset"
   },
   "dependencies": {
-    "@flatpay-dk/portal-ui": "^6.7.0",
-    "@flatpay-dk/tailwind-preset": "^14.0.0",
-    "next": "^16.0.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "@flatpay-dk/portal-ui": "^8.0.0",
+    "@flatpay-dk/tailwind-preset": "^19.0.0",
+    "next": "^16.2.10",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.0.0",
-    "@types/node": "^24.0.0",
-    "@types/react": "^19.0.7",
-    "@types/react-dom": "^19.0.3",
-    "tailwindcss": "^4.0.0",
-    "typescript": "^6.0.0"
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/node": "^26.1.1",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^6.0.3"
   }
 }
