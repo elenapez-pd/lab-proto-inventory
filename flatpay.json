@@ -14,7 +14,7 @@
   "owner": {
     "githubLogin": "derekfidler"
   },
-  "previewUrl": "https://portal-starter.prototypes.flatpay.dev",
+  "previewUrl": "https://starter.prototypes.flatpay.dev",
   "tags": [],
   "launch": {
     "install": "pnpm install",
