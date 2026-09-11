@@ -12,8 +12,8 @@
     "bootstrap": "pnpm up --latest @flatpay-dk/portal-ui @flatpay-dk/tailwind-preset"
   },
   "dependencies": {
-    "@flatpay-dk/portal-ui": "^8.0.0",
-    "@flatpay-dk/tailwind-preset": "^19.0.0",
+    "@flatpay-dk/portal-ui": "^8.1.1",
+    "@flatpay-dk/tailwind-preset": "^20.0.1",
     "next": "^16.2.10",
     "react": "^19.2.7",
     "react-dom": "^19.2.7"
