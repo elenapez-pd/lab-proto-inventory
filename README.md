@@ -2,7 +2,7 @@
 name: Portal Starter
 creator: derekfidler
 created: 2026-05-04
-repo: https://github.com/FLATPAY-DK/lab-proto-portalStarter
+repo: https://github.com/Flatpay-Miscellaneous/lab-proto-portalStarter
 preview: https://starter.prototypes.flatpay.dev
 ---
 

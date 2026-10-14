@@ -17,7 +17,7 @@ Top MCP Servers:
 ## Your Setup Checklist
 
 ### Codebases
-- [ ] lab-proto-portalStarter — https://github.com/FLATPAY-DK/lab-proto-portalStarter
+- [ ] lab-proto-portalStarter — https://github.com/Flatpay-Miscellaneous/lab-proto-portalStarter
 
 ### MCP Servers to Activate
 - [ ] Vercel — deploy, inspect projects, manage domains, and pull deployment logs directly from Claude. Install the Vercel plugin in Claude Code (`/plugin` → Vercel) and sign in with your Flatpay Vercel account.
