@@ -1,0 +1,13 @@
+diff --git a/dist/index.js b/dist/index.js
+index c785e85b91e2e3818a2b204035516e0cf611cf62..381f269a6ef662f229b9345e5befa3ddbec85f71 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -3616,7 +3616,7 @@ const dataTable = tv({
+ });
+ function assertHasMobileColumn(table) {
+ 	const hasMobileColumn = table.getAllColumns().some((col) => col.columnDef.meta?.isMobileColumn);
+-	if (import.meta.env.DEV && !hasMobileColumn) throw new Error("DataTable: at least one column must have `meta: { isMobileColumn: true }`");
++	if (import.meta.env?.DEV && !hasMobileColumn) throw new Error("DataTable: at least one column must have `meta: { isMobileColumn: true }`");
+ }
+ /**
+ * Table component. Built using [TanStack Table](https://tanstack.com/table/latest/docs/introduction)

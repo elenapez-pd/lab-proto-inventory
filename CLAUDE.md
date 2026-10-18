@@ -6,7 +6,12 @@ The full set of agent instructions for this prototype lives in
 The TL;DR for Claude Code specifically:
 
 - This is a Flatpay **portal** prototype. **Compose existing components from
-  `@flatpay-dk/portal-ui` rather than hand-rolling new visual primitives.**
+  `@flatpay-dk/designsystem` rather than hand-rolling new visual primitives.**
+  Always prefer it (and its styles) over `@flatpay-dk/portal-ui`; use
+  `portal-ui` only when `designsystem` has no equivalent. Before building,
+  use the "Flatpay Portal Storybook" MCP (`docs-list`, `docs-show`,
+  `docs-show-story`) to read when and how to use each component, and verify
+  its props. Never assume a prop exists.
 - The user is most likely a designer or PM. They describe what they want
   in plain English; you build it. Don't ask them about visual style —
   the system handles it.

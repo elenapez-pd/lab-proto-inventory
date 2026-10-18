@@ -7,13 +7,75 @@ most likely a designer or PM who is non-technical: they will describe
 what they want, you build it. Treat their plain-English prompts as the spec.
 
 > **The cardinal rule:** every visual choice is already decided by the
-> design system. Compose existing components from `@flatpay-dk/portal-ui` — never
-> hand-roll new visual primitives, never override colours, never
-> introduce new fonts.
+> design system. Compose existing components from `@flatpay-dk/designsystem`
+> (preferred) or `@flatpay-dk/portal-ui` — never hand-roll new visual
+> primitives, never override colours, never introduce new fonts.
 
-If a request seems to require a component that doesn't exist in
-`@flatpay-dk/portal-ui`, ask the user before building it from scratch — there's
-almost always an existing component that fits.
+If a request seems to require a component that doesn't exist in either
+package, ask the user before building it from scratch — there's almost
+always an existing component that fits.
+
+---
+
+## Two packages: always prefer `@flatpay-dk/designsystem`
+
+`@flatpay-dk/designsystem` is the official component package, supported by
+Flatpay engineering. `@flatpay-dk/portal-ui` is the older prototyping
+system that it is gradually replacing.
+
+- **Always prefer `@flatpay-dk/designsystem`** for components and styles.
+  Its stylesheet (`@flatpay-dk/designsystem/styles.css`) is imported in
+  `app/globals.css`.
+- **Only fall back to `@flatpay-dk/portal-ui`** when `designsystem` has no
+  equivalent (for example `Modal`, `Drawer`, `Card`, `Chart`, `DatePicker`,
+  `Combobox`, `Pagination`, `MoneyField`, or the `FilterBar` pattern). Say so
+  to the user when you do.
+- When both packages export the same name (`Button`, `Page`, `Badge`,
+  `Select`, …), use the `designsystem` one. If you must import both, alias
+  the `portal-ui` one (`import { Button as PortalButton } from …`).
+- Before using a `designsystem` component or prop, check the "Flatpay Portal
+  Storybook" MCP (see the next section). Never assume a prop exists.
+- **`designsystem` overrules `portal-ui` on styling.** `app/globals.css`
+  restates the designsystem's base look (white background, `#575757` body
+  text, 14px) after both stylesheets so it wins over the `tailwind-preset`
+  defaults. Don't add `portal-ui`-specific colour, background or type
+  overrides to counter it.
+- The "Hard rules" below are written for `designsystem`. The component catalog
+  under "What you have to work with" still lists `portal-ui` components only;
+  use `docs-list` on the Storybook MCP for the `designsystem` catalog.
+
+---
+
+## Use the Storybook MCP for every `designsystem` component
+
+The "Flatpay Portal Storybook" MCP (configured in `.mcp.json`) serves the
+official docs for `@flatpay-dk/designsystem`: when to use each component,
+how to use it, its props, and example stories. It is the source of truth.
+Don't rely on memory, on the type definitions alone, or on what a similarly
+named component does in another library.
+
+Before building any screen, or adding or changing a `designsystem`
+component:
+
+1. **`docs-list`** — call once at the start of the task to see every
+   available component and docs ID. Use it to pick the right component for
+   the job, including checking whether `designsystem` already has one before
+   you reach for `portal-ui` or build something new.
+2. **`docs-show`** — for each component you plan to use, fetch its docs by
+   ID. Read when to use it (and when not to), its props, and the example
+   stories. Only use props that are documented there.
+3. **`docs-show-story`** — fetch a specific story when the component docs
+   don't show the variant or composition you need.
+
+Rules:
+
+- Only use IDs returned by `docs-list`. Never guess an ID.
+- Never use a prop that isn't documented or shown in a story. If you need
+  something that isn't there, tell the user rather than inventing it.
+- Follow the documented usage guidance, even when a different composition
+  would be shorter.
+- If the MCP is unavailable (for example it needs re-authenticating via
+  `/mcp`), tell the user and ask before continuing without it.
 
 ---
 
@@ -40,26 +102,56 @@ Every component is documented at <https://design.flatpay.dev/components>. If you
 
 ## Hard rules
 
+These apply to everything you build. Styling comes from
+`@flatpay-dk/designsystem`; where `portal-ui` is used as a fallback, it
+inherits the same rules.
+
 ### Typography
 
-- Three families. They are wired via `next/font/local` — you don't import them, you just use the utility classes:
-  - `font-display` → **Founders Grotesk X Condensed** (Bold). **Restricted to two roles only**: page H1s and the single hero metric per page (a balance, an end-of-day total). Always ALL CAPS.
-  - `font-sans` → **Inter Tight**. The default for everything else: H2/H3, body, eyebrows, navigation, labels, table cells, list-row metrics.
-  - `font-mono` → **Martian Mono**. For code, repo paths, model names, command snippets only.
-- The `.eyebrow` class (Inter Tight, uppercase, tracked) is the canonical short ALL-CAPS section label. Never hand-roll it.
+- Use the designsystem's `Heading` (`variant` `h1`–`h6`) and `Paragraph`
+  components for text, not raw `<h1>`/`<p>` with hand-picked sizes.
+- The default face is **Inter Tight**, set by the designsystem stylesheet
+  (`--ui-font-sans`). Body text is 14px. Don't import or introduce other
+  fonts. The font wiring lives in `app/fonts.ts` and `app/layout.tsx`, which
+  are locked.
+- `font-mono` (Martian Mono) is for code, repo paths, model names and command
+  snippets only.
+- If you need a type size, weight or spacing the components don't offer, use
+  the designsystem tokens (`--ui-text-*`, `--ui-font-weight-*`,
+  `--ui-spacing`) rather than arbitrary values.
 
 ### Colour
 
-- The design system is **light, charcoal-on-off-white**. Don't add dark mode. Don't override colours.
-- **Status pills carry the only chroma in the interface.** Never add a coloured background or border for decorative purposes.
-- Categorical accents (`blurple`, `green`, `orange`, `pink`, `blue`, `purple`, `yellow`, `red`, `natural`) exist for content where colour groups items without ranking — calendars, project tags, label pickers. Never substitute an accent for a status role.
-- **Numbers**: European format (`1.234,56`). Use `tabular-nums slashed-zero`. Negatives go orange, not red — outgoing money is normal product motion; red is reserved for errors.
+- The look is **light**: white background, `#575757` body text. Don't add
+  dark mode.
+- Take colours from the designsystem tokens (`--ui-color-*`: `grey`, `light`,
+  `dark`, `red`, `orange`, `yellow`, `green`, `blue`, `lightblue`, `blurpel`)
+  or from component props (`Badge`, `Tag`, `Banner`, `Button` variants). Never
+  hard-code hex values or invent new colours.
+- Colour carries meaning. Use it for status and feedback (`Badge`, `Tag`,
+  `Banner`, `Toast`), not decoration. Never add a coloured background or
+  border just to make a section stand out.
+- Red is for errors. Outgoing money and negative numbers are normal product
+  motion and go **orange**, not red.
+
+### Numbers
+
+- European format (`1.234,56`). Use `tabular-nums slashed-zero` so columns
+  line up.
 
 ### Layout & spacing
 
 - Use the Tailwind defaults; the spacing scale is the system's spacing scale.
-- Editorial whitespace: generous gaps between sections, tight groupings within. Don't pad everything to the same value.
+- Build pages with `Page`, `PageHeader` and `SectionHeader` rather than ad-hoc
+  wrappers.
+- Editorial whitespace: generous gaps between sections, tight groupings within.
+  Don't pad everything to the same value.
 - Cap body text at ~65–75 characters per line.
+
+### Icons
+
+- Use the designsystem `Icon` and `IconButton` with icons from `react-icons`.
+  `IconButton` needs a translated `label` for its accessible name.
 
 ### Forbidden patterns
 
@@ -68,7 +160,7 @@ These are the most common AI-slop tells. Don't use them, ever:
 - **No `border-left` or `border-right` greater than 1 px** as a coloured stripe on cards / list items / callouts / alerts. Use a different element structure if you want emphasis.
 - **No gradient text** (`background-clip: text` with a gradient fill). Use a solid colour and weight contrast for emphasis instead.
 - **No glassmorphism** (blur effects, glass cards, glow borders used decoratively).
-- **No card grids** of identical rectangles for content lists. Use a typographic list with hairline dividers.
+- **No card grids** of identical rectangles for content lists. Use a typographic list with hairline dividers, or a `DataTable`/`IndexTable`.
 - **No "Coming Soon" hero sections** or other marketing chrome on internal tools.
 - **No drop shadows on rounded rectangles** as a stand-in for design. Use full borders or background tints instead.
 - **No icon-above-every-heading** templated shapes.

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "Flatpay Portal Storybook": {
+      "url": "https://main--683d7c3b9b89930525f90187.chromatic.com/mcp",
+      "type": "http",
+      "oauth": {
+        "clientId": "cdf3737dff9d485485968e50b63fd8b4"
+      }
+    }
+  }
+}

@@ -1,8 +1,9 @@
 @import "tailwindcss";
-@import "@flatpay-dk/tailwind-preset";
+@import "@flatpay-miscellaneous/proto-portal-kit/tailwind.css";
+@import "@flatpay-dk/designsystem/styles.css";
 
 /*
- * Tell Tailwind v4 to scan the @flatpay-dk/portal-ui package for class names
+ * Tell Tailwind v4 to scan the @flatpay-miscellaneous/proto-portal-kit package for class names
  * used inside <Button>, <StatusPill>, etc. so they land in the
  * compiled CSS.
  *
@@ -15,12 +16,40 @@
  * (Confirmed by tailwindlabs/tailwindcss#16669.)
  *
  * Tokens, @theme mappings, html/body resets, the .eyebrow utility, and
- * font-mono tabular-nums are all wired by @flatpay-dk/tailwind-preset.
+ * font-mono tabular-nums are all wired by @flatpay-miscellaneous/proto-portal-kit/tailwind.css.
  * The prototype-side font wiring lives in app/fonts.ts (next/font/local
  * exposes --font-display / --font-sans / --font-mono, which the preset's
  * @theme block consumes by name).
  */
-@source "../node_modules/@flatpay-dk/portal-ui";
+@source "../node_modules/@flatpay-miscellaneous/proto-portal-kit";
+@source "../node_modules/@flatpay-dk/designsystem";
+
+/*
+ * @flatpay-dk/designsystem overrules @flatpay-miscellaneous/proto-portal-kit.
+ *
+ * The preset sets html/body colours in an unlayered rule, which beats the
+ * designsystem's layered body rule. Restate the designsystem's base look
+ * here (unlayered, after both imports) so it wins. Values mirror the
+ * body rule in @flatpay-dk/designsystem/styles.css.
+ *
+ * The designsystem's default border colour reads --color-grey-250, which
+ * its package doesn't define outside the merchant-portal monorepo. Map it
+ * to the shipped --ui-color-grey-250 so borders don't fall back to
+ * currentcolor.
+ */
+:root {
+  --color-grey-250: var(--ui-color-grey-250);
+}
+
+html,
+body {
+  background-color: var(--ui-color-white);
+  color: #575757;
+}
+
+body {
+  font-size: 14px;
+}
 
 /*
  * Material Symbols Outlined — Google's icon font, wired by app/layout.tsx
