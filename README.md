@@ -28,11 +28,19 @@ prototype works without redoing it.
 ### 1. Make a personal access token (classic)
 
 - Go to <https://github.com/settings/tokens/new>.
+  (This is the same token as in **Getting started** on
+  <https://prototypes.flatpay.dev/getting-started>. If you already made one
+  there, reuse it: it just needs `read:packages` ticked.)
 - Fill in:
-  - **Note**: `flatpay-dk-pkg-read`
-  - **Expiration**: 90 days (or longer if you like)
-  - **Select scopes** → tick **`read:packages`** only. Leave everything
-    else unchecked.
+  - **Note**: a name you'll recognise, for example `My laptop`
+  - **Expiration**: No expiration (it's a personal dev token, and you don't
+    want to redo this setup every 90 days)
+  - **Select scopes** → tick these five:
+    - `repo`: clone, push and create repos, open pull requests
+    - `delete_repo`: delete repositories
+    - `workflow`: push code that includes GitHub Actions files
+    - `read:org`: read org membership (the GitHub CLI needs this)
+    - `read:packages`: download the private design system packages
 - Click **Generate token** at the bottom.
 - Copy the token (the `ghp_...` string). Keep it somewhere safe —
   you can't view it again.
@@ -120,8 +128,8 @@ see the page update in your browser.
   from `name`, so updating it here updates the tab too. Set `previewUrl`
   to `https://<slug>.prototypes.flatpay.dev` — every prototype publishes
   to a subdomain of `prototypes.flatpay.dev`, matching its `slug`. DNS
-  is already wildcarded, so adding the domain to the Vercel project is
-  the only extra step.
+  is already wildcarded, so pointing the alias at your deployment is the
+  only extra step (see "Publishing your prototype" below).
 - **README front-matter (top of this file)** — mirrors a few
   `flatpay.json` fields so `prototypes.flatpay.dev` can list this
   prototype. The `preview:` field is auto-synced from
@@ -159,7 +167,8 @@ you.
 - **Details**: the README front-matter (top of this file) always has the
   creator, the created date and the friendly URL:
   - `creator`: your GitHub username
-  - `created`: the date you started, as `YYYY-MM-DD`
+  - `created`: today's date as `YYYY-MM-DD`, when you create the repo. This
+    starter's own front-matter has the template's date, so replace it.
   - `repo`: the repo URL
   - `preview`: `https://<slug>.prototypes.flatpay.dev` (kept in sync with
     `previewUrl` in `flatpay.json`)
@@ -173,17 +182,28 @@ gh repo create Flatpay-Miscellaneous/lab-proto-<slug> --private --source . --pus
 # 2. Give @derekfidler read access
 gh api -X PUT repos/Flatpay-Miscellaneous/lab-proto-<slug>/collaborators/derekfidler -f permission=pull
 
-# 3. Deploy straight to Vercel (first run links the project)
-vercel deploy --prod
+# 3. Create and link the Vercel project (once per prototype)
+vercel link --yes --project lab-proto-<slug> --scope flatpay
+
+# 4. Give the build the GitHub token it needs for the private packages
+#    (reuses the token you logged in with and never prints it)
+vercel env add GITHUB_TOKEN production --value "$(gh auth token)" --yes --scope flatpay
+
+# 5. Deploy straight to Vercel
+vercel deploy --prod --yes --scope flatpay
+
+# 6. Point your friendly URL at the deployment printed by step 5
+vercel alias set <deployment-url> <slug>.prototypes.flatpay.dev
 ```
 
-Then add `<slug>.prototypes.flatpay.dev` to the Vercel project. DNS is already
-wildcarded, so that is the only extra step.
+DNS for `*.prototypes.flatpay.dev` is already wildcarded, so the alias is the
+only extra step. Re-run steps 5 and 6 whenever you ship a new version.
 
-The Vercel project needs a `GITHUB_TOKEN` environment variable (a token with
-`read:packages` on both `FLATPAY-DK` and `Flatpay-Miscellaneous`), because the
-build installs the private design system packages. The install command in
-`vercel.json` uses it, so no token is stored in the repo.
+The Vercel project needs the `GITHUB_TOKEN` environment variable from step 4
+(a token with `read:packages`, authorized for both `FLATPAY-DK` and
+`Flatpay-Miscellaneous`), because the build installs the private design system
+packages. The install command in `vercel.json` uses it, so no token is stored
+in the repo.
 
 ---
 
