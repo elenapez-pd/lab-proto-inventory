@@ -2,6 +2,7 @@
   "name": "lab-proto-portalStarter",
   "version": "0.0.0",
   "private": true,
+  "packageManager": "pnpm@12.4.1",
   "type": "module",
   "scripts": {
     "dev": "next dev --port 3002",
