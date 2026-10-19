@@ -2,7 +2,7 @@
   "$schema": "https://prototypes.flatpay.dev/schemas/manifest.json",
   "name": "Portal Starter",
   "slug": "portal-starter",
-  "description": "Blank canvas — the starting point cloned for every Flatpay portal prototype. Wires the @flatpay-dk/portal-ui design system and all brand fonts out of the box.",
+  "description": "Blank canvas — the starting point cloned for every Flatpay portal prototype. Wires the @flatpay-dk/designsystem and @flatpay-miscellaneous/proto-portal-kit packages and all brand fonts out of the box.",
   "status": "demo-ready",
   "risk": "low",
   "dataClass": "internal",

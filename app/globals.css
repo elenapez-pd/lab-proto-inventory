@@ -36,9 +36,15 @@
  * its package doesn't define outside the merchant-portal monorepo. Map it
  * to the shipped --ui-color-grey-250 so borders don't fall back to
  * currentcolor.
+ *
+ * The designsystem's Heading/h1 uses --ui-font-display = "FoundersGroteskXBold",
+ * a family the starter never registers, so every H1 silently falls back to a
+ * system sans-serif. Point it at the Founders Grotesk that app/fonts.ts loads
+ * (next/font exposes it as --font-display).
  */
 :root {
   --color-grey-250: var(--ui-color-grey-250);
+  --ui-font-display: var(--font-display);
 }
 
 html,

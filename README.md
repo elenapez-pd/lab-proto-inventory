@@ -19,8 +19,9 @@ it.
 
 ## First-time setup (once, ever)
 
-The Flatpay design system lives in a private package registry on
-GitHub. You need to tell your computer where to find it and prove
+The Flatpay design system (`@flatpay-dk/designsystem` and
+`@flatpay-miscellaneous/proto-portal-kit`) lives in a private package
+registry on GitHub. You need to tell your computer where to find it and prove
 you're allowed to install it. **You only do this once.** Every future
 prototype works without redoing it.
 
@@ -35,10 +36,10 @@ prototype works without redoing it.
 - Click **Generate token** at the bottom.
 - Copy the token (the `ghp_...` string). Keep it somewhere safe —
   you can't view it again.
-- If FLATPAY-DK uses SAML SSO, you'll see a **Configure SSO** dropdown
-  next to your new token on the tokens page. Click it and **Authorize**
-  the token for `FLATPAY-DK`. Without this, the token can't see the
-  org's private packages.
+- If an org uses SAML SSO, you'll see a **Configure SSO** dropdown next
+  to your new token on the tokens page. Click it and **Authorize** the
+  token for both `FLATPAY-DK` and `Flatpay-Miscellaneous`. Without this,
+  the token can't see the orgs' private packages.
 
 ### 2. Tell your computer about the token
 
@@ -46,7 +47,10 @@ Open Terminal and run:
 
 ```bash
 npm login --scope=@flatpay-dk --registry=https://npm.pkg.github.com
+npm login --scope=@flatpay-miscellaneous --registry=https://npm.pkg.github.com
 ```
+
+(Run it twice, once per scope. Use the same username and token both times.)
 
 - **Username**: your GitHub username (e.g. `derekfidler`)
 - **Password**: paste the token from step 1
@@ -84,9 +88,8 @@ You'll see a link to `http://localhost:3002`. Click it. The placeholder
 page proves the design system is working.
 
 **Optional — start on the freshest design system.** The starter pins
-`@flatpay-dk/portal-ui` and `@flatpay-dk/tailwind-preset` to whatever was
-current when it was last updated. To grab the latest of both before
-you build, run:
+`@flatpay-miscellaneous/proto-portal-kit` to whatever was current when it was
+last updated. To grab the latest before you build, run:
 
 ```bash
 pnpm bootstrap
@@ -141,6 +144,46 @@ see the page update in your browser.
 If you find yourself wanting to change one of these, Claude can almost
 always solve the same problem by composing existing components
 differently. Ask it for that first.
+
+---
+
+## Publishing your prototype
+
+Every prototype follows the same rules. Ask Claude Code to do the steps for
+you.
+
+- **Repo**: in the `Flatpay-Miscellaneous` org, named `lab-proto-` plus the
+  prototype's `slug` (for example `lab-proto-settlements`). It is **private**
+  by default.
+- **Access**: add `@derekfidler` with **read** access.
+- **Details**: the README front-matter (top of this file) always has the
+  creator, the created date and the friendly URL:
+  - `creator`: your GitHub username
+  - `created`: the date you started, as `YYYY-MM-DD`
+  - `repo`: the repo URL
+  - `preview`: `https://<slug>.prototypes.flatpay.dev` (kept in sync with
+    `previewUrl` in `flatpay.json`)
+- **Deploy**: deploy from your own machine straight to Vercel with the CLI.
+  **Never connect the repo to Vercel's Git integration.**
+
+```bash
+# 1. Create the private repo and push
+gh repo create Flatpay-Miscellaneous/lab-proto-<slug> --private --source . --push
+
+# 2. Give @derekfidler read access
+gh api -X PUT repos/Flatpay-Miscellaneous/lab-proto-<slug>/collaborators/derekfidler -f permission=pull
+
+# 3. Deploy straight to Vercel (first run links the project)
+vercel deploy --prod
+```
+
+Then add `<slug>.prototypes.flatpay.dev` to the Vercel project. DNS is already
+wildcarded, so that is the only extra step.
+
+The Vercel project needs a `GITHUB_TOKEN` environment variable (a token with
+`read:packages` on both `FLATPAY-DK` and `Flatpay-Miscellaneous`), because the
+build installs the private design system packages. The install command in
+`vercel.json` uses it, so no token is stored in the repo.
 
 ---
 

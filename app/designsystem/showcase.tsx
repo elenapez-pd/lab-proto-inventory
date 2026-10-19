@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import {
   Accordion,
   AccordionItem,
@@ -297,10 +297,6 @@ export default function DesignSystemShowcase({ packages }: { packages: ReadonlyA
   };
 
   return (
-    // The designsystem's --ui-font-display names a family it never loads
-    // (FoundersGroteskXBold), so headings fall back to the system font. Point
-    // it at the Founders Grotesk loaded in app/fonts.ts.
-    <div className="contents" style={{ "--ui-font-display": "var(--font-display)" } as CSSProperties}>
     <Page layout="full">
       <Page.Header>
         <PageHeader
@@ -776,6 +772,5 @@ Some text with **bold** and *italic*.
         </div>
       </Page.Body>
     </Page>
-    </div>
   );
 }

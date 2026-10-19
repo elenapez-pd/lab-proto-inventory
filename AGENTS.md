@@ -8,8 +8,8 @@ what they want, you build it. Treat their plain-English prompts as the spec.
 
 > **The cardinal rule:** every visual choice is already decided by the
 > design system. Compose existing components from `@flatpay-dk/designsystem`
-> (preferred) or `@flatpay-dk/portal-ui` — never hand-roll new visual
-> primitives, never override colours, never introduce new fonts.
+> first, then `@flatpay-miscellaneous/proto-portal-kit` — never hand-roll new
+> visual primitives, never override colours, never introduce new fonts.
 
 If a request seems to require a component that doesn't exist in either
 package, ask the user before building it from scratch — there's almost
@@ -20,29 +20,38 @@ always an existing component that fits.
 ## Two packages: always prefer `@flatpay-dk/designsystem`
 
 `@flatpay-dk/designsystem` is the official component package, supported by
-Flatpay engineering. `@flatpay-dk/portal-ui` is the older prototyping
-system that it is gradually replacing.
+Flatpay engineering. `@flatpay-miscellaneous/proto-portal-kit` builds on it
+(it depends on the designsystem) and adds what the designsystem doesn't have
+yet: formatting helpers, metrics and charts, the filter pattern, overlays
+(`Modal`, `Sheet`, `Drawer`), navigation pieces and landing-page blocks.
 
 - **Always prefer `@flatpay-dk/designsystem`** for components and styles.
   Its stylesheet (`@flatpay-dk/designsystem/styles.css`) is imported in
   `app/globals.css`.
-- **Only fall back to `@flatpay-dk/portal-ui`** when `designsystem` has no
-  equivalent (for example `Modal`, `Drawer`, `Card`, `Chart`, `DatePicker`,
-  `Combobox`, `Pagination`, `MoneyField`, or the `FilterBar` pattern). Say so
-  to the user when you do.
-- When both packages export the same name (`Button`, `Page`, `Badge`,
-  `Select`, …), use the `designsystem` one. If you must import both, alias
-  the `portal-ui` one (`import { Button as PortalButton } from …`).
+- **Only fall back to `@flatpay-miscellaneous/proto-portal-kit`** when
+  `designsystem` has no equivalent (for example `Modal`, `Sheet`, `Drawer`,
+  `Card`, `Chart`, `Pagination`, `Tabs`, `MetricCard`, `SummaryBox`, the
+  `FilterBar` pattern, or `formatCurrency`). Say so to the user when you do.
+- When both packages export the same name, use the `designsystem` one. If
+  you must import both, alias the kit one
+  (`import { Link as KitLink } from …`).
 - Before using a `designsystem` component or prop, check the "Flatpay Portal
-  Storybook" MCP (see the next section). Never assume a prop exists.
-- **`designsystem` overrules `portal-ui` on styling.** `app/globals.css`
+  Storybook" MCP (see the next section). Never assume a prop exists. The
+  Storybook can be ahead of the installed version, so it sometimes documents
+  components the installed `0.1.0` doesn't export (e.g. `DatePicker`,
+  `Combobox`). Grep `node_modules/@flatpay-dk/designsystem/dist/index.d.ts`
+  before relying on one.
+- For `proto-portal-kit`, use the design-system MCP (`list_components`,
+  `get_component`, `get_pattern`, `search_design_system`, with
+  `version: "10"`), and check the installed types in
+  `node_modules/@flatpay-miscellaneous/proto-portal-kit/dist/index.d.ts`.
+- **`designsystem` overrules the kit on styling.** `app/globals.css`
   restates the designsystem's base look (white background, `#575757` body
-  text, 14px) after both stylesheets so it wins over the `tailwind-preset`
-  defaults. Don't add `portal-ui`-specific colour, background or type
-  overrides to counter it.
-- The "Hard rules" below are written for `designsystem`. The component catalog
-  under "What you have to work with" still lists `portal-ui` components only;
-  use `docs-list` on the Storybook MCP for the `designsystem` catalog.
+  text, 14px) after both stylesheets so it wins over the kit's Tailwind
+  defaults. Don't add kit-specific colour, background or type overrides to
+  counter it.
+- The "Hard rules" below are written for `designsystem`. Use `docs-list` on
+  the Storybook MCP for the full `designsystem` catalog.
 
 ---
 
@@ -60,7 +69,7 @@ component:
 1. **`docs-list`** — call once at the start of the task to see every
    available component and docs ID. Use it to pick the right component for
    the job, including checking whether `designsystem` already has one before
-   you reach for `portal-ui` or build something new.
+   you reach for `proto-portal-kit` or build something new.
 2. **`docs-show`** — for each component you plan to use, fetch its docs by
    ID. Read when to use it (and when not to), its props, and the example
    stories. Only use props that are documented there.
@@ -81,29 +90,46 @@ Rules:
 
 ## What you have to work with
 
-Everything you need is already imported via a single workspace package.
+Everything you need is already installed. Import from the two packages:
 
 ```tsx
-import { Button, StatusPill, Card, Faq, /* … */ } from "@flatpay-dk/portal-ui";
+import { Button, Page, DataTable, /* … */ } from "@flatpay-dk/designsystem";
+import { Card, MetricCard, Modal, formatCurrency, /* … */ } from "@flatpay-miscellaneous/proto-portal-kit";
 ```
 
-The catalog of available components includes (non-exhaustive):
+**`@flatpay-dk/designsystem`** (non-exhaustive):
 
-- **Actions**: `Button`, `ButtonGroup`, `Menu`, `MenuTrigger`, `MenuContent`, `MenuItem`, `MenuItemRadio`
-- **Forms**: `TextField`, `MoneyField`, `EmailField`, `UrlField`, `PasswordField`, `NumberField`, `SearchField`, `Search`, `TextArea`, `Select`, `Combobox`, `Checkbox`, `Switch`, `RadioCard`, `RadioCardGroup`, `FileUpload`, `DatePicker`, `DateRangePicker`, `TimePicker`, `SegmentedControl`
-- **Data display**: `Badge`, `StatusPill`, `RiskBadge`, `Indicator`, `Card`, `Section`, `Divider`, `Faq`, `FaqItem`, `Pagination`, `ProgressBar`, `Spinner`, `Tooltip`, `Link`, `Chart`, `SummaryBox`
-- **Layout & overlays**: `Page`, `PageHeader`, `PageBody`, `PageStickyFooter`, `Modal`, `Drawer`
-- **Tables**: `Table`, `EditableTable`
-- **Brand**: `FlatpayLogo`, `FlatpayMarque`
+- **Actions**: `Button`, `IconButton`, `Dropdown`, `Popover`, `PopoverTrigger`, `PopoverContent`
+- **Forms**: `Input`, `TextArea`, `Select`, `Checkbox`, `Switch`, `RadioGroup`, `Slider`, `FileUpload`, `LanguageSelect`, and the react-hook-form wrappers `FormInput`, `FormSelect`, `FormSwitch`, `FormTextArea`, `FormRadioGroup`
+- **Text & structure**: `Heading`, `Paragraph`, `Markdown`, `SectionHeader`, `Divider`, `Icon`, `Accordion`, `AccordionItem`
+- **Status & feedback**: `Badge`, `Tag`, `Banner`, `Toast`, `ToastContainer`, `Tooltip`, `Skeleton`, `Spinner`, `Stepper`
+- **Layout**: `Page` (`Page.Header`, `Page.Title`, `Page.Actions`, `Page.Body`, `Page.Footer`), `PageHeader`, `PageLayout`
+- **Tables**: `DataTable`, `IndexTable`, `TableCell` (`TableCell.Amount`, …), `BulkActionContainer`
 
-Every component is documented at <https://design.flatpay.dev/components>. If you're unsure which to use, check the docs — they include props, anatomy, and best practices for each one.
+**`@flatpay-miscellaneous/proto-portal-kit`** (non-exhaustive):
+
+- **Formatting**: `Currency`, `DateTime`, `DateTimeRange`, `Duration`, and the helpers `formatCurrency`, `formatDateTime`, `formatDuration`, `formatRelativeTime`
+- **Identity & links**: `Avatar`, `AvatarGroup`, `TransferAvatar`, `Link`, `CopyField`, `FlatpayLogo`, `FlatpayMarque`
+- **Metrics & data display**: `MetricCard`, `MetricsGroup`, `SummaryBox`, `Chart`, `Card` (with `CardHeader`, `CardTitle`, `CardContent`, …), `DataRow`, `DetailField`, `Timeline`, `TransferGroup`, `TransferRow`, `Faq`, `FaqItem`
+- **Navigation**: `Tabs`, `Tab`, `SegmentedControl`, `Pagination`, `Search`, `NavCard`
+- **Filters**: `FilterBar`, `MobileFilterBar`, `FilterDrawer`, `FilterSearchField`, `FiltersIconButton`, `ColumnsMenu`
+- **Overlays & feedback**: `Modal`, `Sheet`, `Drawer` (each with `…Header`, `…Body`, `…Footer`), `CoachMark`, `SuccessScreen`
+- **Landing blocks**: `Hero`, `CallToAction`, `PartnerBlock`, `StatementBlock`, `Testimonial`
+
+The home page of this app (`/`) renders every component live, in two sections:
+designsystem first, then proto-portal-kit.
+
+Every `designsystem` component is documented in the Storybook MCP, and the
+public docs are at <https://design.flatpay.dev/components>. If you're unsure
+which to use, check the docs — they include props, anatomy, and best
+practices for each one.
 
 ---
 
 ## Hard rules
 
 These apply to everything you build. Styling comes from
-`@flatpay-dk/designsystem`; where `portal-ui` is used as a fallback, it
+`@flatpay-dk/designsystem`; where `proto-portal-kit` is used as a fallback, it
 inherits the same rules.
 
 ### Typography
@@ -175,13 +201,14 @@ the highest-level building blocks first, then drop down only when needed.
 
 ```tsx
 // Good — composed from layout + content components
-<Page variant="main" width="medium">
-  <PageHeader title="Settlements" description="Today's payouts." />
-  <PageBody>
-    <Section title="By terminal">
-      <Table columns={…} rows={…} />
-    </Section>
-  </PageBody>
+<Page layout="default">
+  <Page.Header>
+    <PageHeader title="Settlements" description="Today's payouts." />
+  </Page.Header>
+  <Page.Body>
+    <SectionHeader title="By terminal" variant="h2" />
+    <DataTable table={table} />
+  </Page.Body>
 </Page>
 
 // Bad — hand-rolled everything, ignores the system
@@ -191,13 +218,13 @@ the highest-level building blocks first, then drop down only when needed.
 </div>
 ```
 
-For form inputs, **always use the typed wrappers** (`MoneyField`,
-`EmailField`, `UrlField`, etc.) before reaching for the generic
-`TextField` — they carry the right input mode, validation hooks, and
-locale formatting.
+For form inputs, **use the designsystem's `Input`, `Select` and the `Form*`
+wrappers** (when you use react-hook-form) rather than a bare `<input>`. For
+money, show values with `formatCurrency(value, "DKK")` from
+`proto-portal-kit`.
 
-For interactive surfaces, **prefer the Modal and Drawer components**
-over hand-rolled overlays. They handle focus trap, scroll lock, and
+For interactive surfaces, **prefer the kit's `Modal`, `Sheet` and `Drawer`
+components** over hand-rolled overlays. They handle focus trap, scroll lock, and
 return-focus-on-close correctly.
 
 ## Patterns: use them, don't reinvent them
@@ -215,8 +242,11 @@ your own version from raw primitives.
 
 Concrete example — **filters**: the canonical pattern uses
 `FilterBar` (desktop), `MobileFilterBar` + `FilterDrawer` (mobile),
-and `ColumnsMenu` from `@flatpay-dk/portal-ui`, plus `useMediaQuery` from
-`@flatpay-dk/portal-ui/hooks`. **Don't** build a chevron-prev/next stepper
+and `ColumnsMenu` from `@flatpay-miscellaneous/proto-portal-kit`. Switch
+between them with responsive Tailwind classes (`md:`), because v10 doesn't
+ship a `useMediaQuery` hook. `FilterDrawer` and the dropdown `ColumnsMenu`
+are absolutely positioned, so give them a `relative` parent or they stick to
+the page edge. **Don't** build a chevron-prev/next stepper
 + a free-floating `Select` + a separate `MenuTrigger` for column
 toggles — that loses the search field, the applied-filter chip
 strip, the mobile bottom-sheet, and every keyboard-shortcut the real
@@ -238,8 +268,9 @@ doc**, even if your reflex version is shorter.
 - **`app/layout.tsx`** — the brand-font wiring lives here. The local
   `./fonts` import (founders + interTight + martianMono) and the
   `next/font/google` Material Symbols loader are intentional. Do not
-  swap the local `./fonts` import for `@flatpay-dk/portal-ui/fonts` — the
-  published package only exposes Inter Tight + Martian Mono; Founders
+  swap the local `./fonts` import for
+  `@flatpay-miscellaneous/proto-portal-kit/fonts` — the published package
+  only exposes Inter Tight + Martian Mono; Founders
   Grotesk Condensed (the display H1 font) is local-only because it's
   brand-licensed. The `metadata` export reads `title` and `description`
   from `flatpay.json` — leave that wiring alone; update `flatpay.json`
@@ -250,16 +281,102 @@ doc**, even if your reflex version is shorter.
 - **`app/fonts.ts`** or anything in `app/fonts/` — the brand fonts are pinned.
 - **`app/globals.css`** — design tokens, `@source` paths, and the
   Material Symbols icon-font CSS rule are wired here. Don't change the
-  `@source` line; the form `@source "../node_modules/@flatpay-dk/portal-ui"`
-  is required (Tailwind v4 silently drops paths matching the
-  `.gitignore` `dist/` entry, so do NOT point at a path containing
-  `/dist/`).
+  `@source` lines; the forms
+  `@source "../node_modules/@flatpay-miscellaneous/proto-portal-kit"` and
+  `@source "../node_modules/@flatpay-dk/designsystem"` are required
+  (Tailwind v4 silently drops paths matching the `.gitignore` `dist/` entry,
+  so do NOT point at a path containing `/dist/`).
 - **`next.config.ts`**, **`postcss.config.mjs`**, **`tsconfig.json`** — leave them alone unless the user explicitly asks you to change build behaviour.
-- **The `package.json` dependencies on `@flatpay-dk/portal-ui`, `next`, `react`, or `react-dom`** — these are pinned to versions tested against the system.
+- **The `package.json` dependencies on `@flatpay-dk/designsystem`, `@flatpay-miscellaneous/proto-portal-kit`, `next`, `react`, or `react-dom`** — these are pinned to versions tested against the system.
 
 If the user asks for something that requires changing one of those files,
 push back and explain why. Almost every "I need to change globals.css"
 request can be solved by composing existing components differently.
+
+---
+
+## Building a page from a Figma design
+
+When the user gives you Figma URLs, follow this order. Don't skip steps.
+
+### Before writing code
+
+1. **Check the tools.** If the Figma MCP asks for authentication, send the
+   user the link and wait. Then load the `figma-design-to-code` skill before
+   calling `get_design_context`.
+2. **Read every frame.** Call `get_design_context` for each URL. If a frame's
+   output is too large, `get_screenshot` plus `get_metadata` and a read of the
+   saved output still gives you the structure and text. Treat the returned
+   code as a reference to adapt, not as code to paste.
+3. **Look at the screenshots** and note which frame is desktop and which is
+   mobile.
+4. **Map every element to a component *before* building.** Check in this
+   order:
+   a. Storybook MCP (`docs-list`, then `docs-show`) for
+      `@flatpay-dk/designsystem`.
+   b. The proto-portal-kit docs via the design-system MCP (`list_components`,
+      `get_component`, `get_pattern`, `search_design_system`). Pass
+      `version: "10"` and use the docs' spaced names ("Metrics Group", not
+      "MetricsGroup").
+   c. The installed types, as the source of truth for props:
+      `node_modules/@flatpay-dk/designsystem/dist/index.d.ts` and
+      `node_modules/@flatpay-miscellaneous/proto-portal-kit/dist/index.d.ts`.
+      The docs sometimes describe components or hooks the installed version
+      doesn't ship (e.g. `NavigationPage`, `useMediaQuery`), so grep the
+      installed package before relying on a doc.
+5. **Report gaps and stop.** If something in the design has no matching
+   component, or the closest one behaves differently from the design, tell the
+   user which element and why, and ask how to handle it. Do this before
+   building. Use your own judgment only after they answer.
+6. In plan mode, write the mapping table and the gap decisions into the plan.
+
+### While building
+
+- Compose from `designsystem`, then `proto-portal-kit`. Reuse built-in pieces
+  before making your own. For example, `DataTable` already includes the
+  pagination footer, its cells take `mobileSecondary` for the second line on
+  mobile, and it needs a column with `meta: { isMobileColumn: true }`.
+- The page is one responsive layout, not two. Switch with Tailwind responsive
+  classes (`md:`), not JS breakpoints.
+- Use only tokens and component props for colour and type. Tailwind classes
+  work only if they already exist in the compiled package CSS. Your own `ui:*`
+  classes will not be generated, so prefer component props.
+- Money uses `formatCurrency(value, "DKK")` from proto-portal-kit. Don't use
+  `TableCell.Amount` if the design shows "kr", because it prints "DKK".
+- Components that read `localStorage` need the page rendered client-only
+  (`dynamic(() => import(...), { ssr: false })`), plus an i18n init like
+  `app/designsystem/i18n.ts`. Put the design's copy for the built-in strings
+  in that file.
+- Don't ship UI that does nothing. If a control is visual-only because it
+  can't do more, list it in your final summary.
+- Never edit `fonts.ts`, `layout.tsx`, `globals.css`, `next.config.ts`,
+  `postcss.config.mjs` or `tsconfig.json`.
+
+### Typography check (mandatory)
+
+The page H1 must render in **Founders Grotesk Bold**. After opening the page
+in the browser:
+
+- `getComputedStyle(document.querySelector("h1")).fontFamily` starts with
+  `founders`, not `FoundersGroteskXBold` or a system font.
+- `document.fonts` shows `founders 700` with status `loaded`.
+
+If it fails, `--ui-font-display` isn't mapped to `var(--font-display)`. Don't
+change heading markup or add a font. Tell the user the template needs the
+`:root` mapping in `globals.css`.
+
+### Verify before saying it's done
+
+1. `pnpm typecheck` and `pnpm build` both pass.
+2. Start the dev server. If port 3002 is taken, check `lsof -ti :3002` and its
+   working directory. It may be another project's server, so don't kill it.
+   Pick a free port instead.
+3. Screenshot desktop (1512px wide) and mobile (375px wide) and compare each
+   against the matching Figma `get_screenshot`.
+4. Exercise every interactive control you wired up (filters, steppers, menus
+   and so on) and confirm the console has no errors.
+5. Final summary: what you built, the components you used, every place you
+   differed from the design, and every control that is visual-only.
 
 ---
 
