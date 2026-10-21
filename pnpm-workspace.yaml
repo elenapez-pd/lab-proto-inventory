@@ -1,6 +1,6 @@
 overrides:
   'postcss@<8.5.10': '>=8.5.10'
 patchedDependencies:
-  '@flatpay-dk/designsystem@0.1.0': patches/@flatpay-dk__designsystem@0.1.0.patch
+  '@flatpay-dk/designsystem@0.1.1': patches/@flatpay-dk__designsystem@0.1.1.patch
 allowBuilds:
   sharp: true
