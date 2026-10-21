@@ -46,6 +46,7 @@ import {
   type TDroppedFile,
   type TToastListItem,
 } from "@flatpay-dk/designsystem";
+import { Link } from "@flatpay-miscellaneous/proto-portal-kit";
 import {
   useReactTable,
   type ColumnDef,
@@ -72,7 +73,7 @@ import {
 } from "react-icons/md";
 
 /*
- * Showcase of every component exported by @flatpay-dk/designsystem@0.1.0.
+ * Showcase of every component exported by @flatpay-dk/designsystem@0.1.1.
  * Usage and props follow the Flatpay Portal Storybook docs.
  */
 
@@ -86,6 +87,7 @@ const SECTIONS = [
   { id: "navigation", title: "Steps & disclosure" },
   { id: "overlays", title: "Overlays" },
   { id: "layout", title: "Page layout" },
+  { id: "shell", title: "Portal shell" },
   { id: "tables", title: "Tables" },
 ] as const;
 
@@ -742,6 +744,34 @@ Some text with **bold** and *italic*.
                 <Divider orientation="vertical" />
                 <Paragraph label="Portal" />
               </div>
+            </Example>
+          </Demo>
+
+          <Demo
+            id="shell"
+            title="Portal shell"
+            description="NavigationLayout is the full-viewport portal frame: top bar with the merchant and location switcher, sidebar navigation, and a main area for the page. It picks expanded, mini rail or drawer from the viewport width, so each example below is its own page in a frame."
+          >
+            <Example
+              name="NavigationLayout, desktop"
+              note="items (links, groups, collapsible parents, badges), location, search, utility, activeHref and renderLink. Click items to move the active state, use the top bar chip to switch location."
+            >
+              <iframe
+                title="NavigationLayout, desktop"
+                src="/navigation-demo"
+                className="h-[640px] w-full rounded-lg border"
+              />
+              <Link href="/navigation-demo" target="_blank">Open as a full page</Link>
+            </Example>
+            <Example
+              name="NavigationLayout, mobile"
+              note="Below md the sidebar becomes a drawer opened from the top bar, and the utility buttons move into its footer."
+            >
+              <iframe
+                title="NavigationLayout, mobile"
+                src="/navigation-demo"
+                className="h-[640px] w-[375px] max-w-full rounded-lg border"
+              />
             </Example>
           </Demo>
 
