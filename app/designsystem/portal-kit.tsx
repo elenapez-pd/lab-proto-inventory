@@ -16,9 +16,14 @@ import {
   Chart,
   CoachMark,
   ColumnsMenu,
+  Combobox,
   CopyField,
   Currency,
+  DATE_FILTER_DEFAULT_PRESETS,
   DataRow,
+  DateFilterPicker,
+  DatePicker,
+  DateRangePicker,
   DateTime,
   DateTimeRange,
   DetailField,
@@ -70,7 +75,10 @@ import {
   resolvePeriod,
   useAnimatedNumber,
   useTabs,
+  type DateFilterValue,
+  type DateRange,
   type FilterDef,
+  type MonthValue,
   type PeriodPreset,
   type SearchSuggestion,
 } from "@flatpay-miscellaneous/proto-portal-kit";
@@ -84,7 +92,7 @@ import { Demo, Example, ROW } from "./shared";
 
 /*
  * Showcase of the components exported by
- * @flatpay-miscellaneous/proto-portal-kit@10.0.0. Props follow the package's
+ * @flatpay-miscellaneous/proto-portal-kit@10.1.0. Props follow the package's
  * type declarations. The kit builds on @flatpay-dk/designsystem, so the base
  * primitives (Button, inputs, tables, page shell) are on the designsystem
  * side above. This section covers what the kit adds on top.
@@ -96,6 +104,7 @@ export const PORTAL_KIT_SECTIONS = [
   { id: "kit-metrics", title: "Metrics & charts" },
   { id: "kit-data", title: "Data display" },
   { id: "kit-navigation", title: "Navigation & filters" },
+  { id: "kit-pickers", title: "Pickers" },
   { id: "kit-overlays", title: "Dialogs" },
   { id: "kit-marketing", title: "Landing & success" },
 ] as const;
@@ -137,6 +146,81 @@ const TREND = [
   { x: new Date("2026-10-13"), y: 6200 },
   { x: new Date("2026-10-17"), y: 5900 },
 ];
+
+const COUNTRIES = [
+  { value: "dk", label: "Denmark", description: "DKK" },
+  { value: "se", label: "Sweden", description: "SEK" },
+  { value: "no", label: "Norway", description: "NOK" },
+  { value: "fi", label: "Finland", description: "EUR" },
+  { value: "is", label: "Iceland", description: "ISK", disabled: true },
+];
+
+function ComboboxDemo() {
+  const [country, setCountry] = useState<string | null>("dk");
+  const [markets, setMarkets] = useState<string[]>(["dk", "se"]);
+  return (
+    <div className="grid max-w-3xl gap-6 sm:grid-cols-2">
+      <Combobox
+        label="Country"
+        placeholder="Search countries"
+        options={COUNTRIES}
+        value={country}
+        onValueChange={setCountry}
+      />
+      <Combobox
+        multiple
+        showSelectAll
+        label="Markets"
+        placeholder="Search markets"
+        options={COUNTRIES}
+        value={markets}
+        onValueChange={setMarkets}
+      />
+    </div>
+  );
+}
+
+function DatePickersDemo() {
+  const [day, setDay] = useState<Date | null>(new Date("2026-10-18"));
+  const [typed, setTyped] = useState<Date | null>(null);
+  const [month, setMonth] = useState<MonthValue | null>({ year: 2026, month: 10 });
+  const [range, setRange] = useState<DateRange | null>(null);
+  return (
+    <div className="grid max-w-3xl gap-6 sm:grid-cols-2">
+      <DatePicker label="Date" value={day} onValueChange={setDay} />
+      <DatePicker
+        variant="typeable"
+        label="Payout date"
+        helpText="Type dd/MM/yyyy or pick from the calendar"
+        value={typed}
+        onValueChange={setTyped}
+      />
+      <DatePicker granularity="month" label="Statement month" value={month} onValueChange={setMonth} />
+      <DateRangePicker label="Period" value={range} onValueChange={setRange} />
+    </div>
+  );
+}
+
+function DateFilterDemo() {
+  const [value, setValue] = useState<DateFilterValue | null>(null);
+  return (
+    <div className={ROW}>
+      <DateFilterPicker
+        label="Date range"
+        showEndDate
+        presets={DATE_FILTER_DEFAULT_PRESETS}
+        value={value}
+        onValueChange={setValue}
+      />
+      <DateFilterPicker
+        variant="stepper"
+        granularity="month"
+        label="Month"
+        defaultValue={null}
+      />
+    </div>
+  );
+}
 
 function AnimatedNumber() {
   const value = useAnimatedNumber(124_500, { durationMs: 1500 });
@@ -704,6 +788,18 @@ export function PortalKitSections() {
           <SearchDemo />
         </Example>
         <FilterDemo />
+      </Demo>
+
+      <Demo id="kit-pickers" title="Pickers">
+        <Example name="Combobox" note="single and multiple, with descriptions and a disabled option">
+          <ComboboxDemo />
+        </Example>
+        <Example name="DatePicker, DateRangePicker" note="button, typeable and month variants">
+          <DatePickersDemo />
+        </Example>
+        <Example name="DateFilterPicker" note="preset sidebar with range, and a month stepper">
+          <DateFilterDemo />
+        </Example>
       </Demo>
 
       <Demo id="kit-overlays" title="Dialogs" description="Modal, Sheet and Drawer share Header, Body and Footer parts.">

@@ -176,8 +176,8 @@ importers:
         specifier: 0.1.0
         version: 0.1.0(patch_hash=c0211c1aa9070e3a614ae01342fe7191ff1700176fdb517892f89610e2be66af)(@headlessui/react@2.2.10(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react-dropzone@20.1.3(@types/react@19.2.17)(react@19.2.7))(react-hook-form@7.90.0(@types/react@19.2.17)(react@19.2.7))(react-i18next@17.0.16(i18next@26.4.4(typescript@6.0.3))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(typescript@6.0.3))(react-icons@5.7.0(react@19.2.7))(react@19.2.7)(tailwindcss@4.3.3)
       '@flatpay-miscellaneous/proto-portal-kit':
-        specifier: 10.0.0
-        version: 10.0.0(@headlessui/react@2.2.10(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@types/react@19.2.17)(next@16.2.10(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react-dropzone@20.1.3(@types/react@19.2.17)(react@19.2.7))(react-hook-form@7.90.0(@types/react@19.2.17)(react@19.2.7))(react-i18next@17.0.16(i18next@26.4.4(typescript@6.0.3))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(typescript@6.0.3))(react-icons@5.7.0(react@19.2.7))(react@19.2.7)(tailwindcss@4.3.3)
+        specifier: 10.1.0
+        version: 10.1.0(@headlessui/react@2.2.10(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@types/react@19.2.17)(next@16.2.10(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react-dropzone@20.1.3(@types/react@19.2.17)(react@19.2.7))(react-hook-form@7.90.0(@types/react@19.2.17)(react@19.2.7))(react-i18next@17.0.16(i18next@26.4.4(typescript@6.0.3))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(typescript@6.0.3))(react-icons@5.7.0(react@19.2.7))(react@19.2.7)(tailwindcss@4.3.3)
       '@tanstack/react-table':
         specifier: 8.21.3
         version: 8.21.3(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
@@ -274,8 +274,8 @@ packages:
       react-i18next: ^17.0.13
       react-icons: ^5.7.0
 
-  '@flatpay-miscellaneous/proto-portal-kit@10.0.0':
-    resolution: {integrity: sha512-C1tpkjF43cQRrsa+NwhBBo3xC4GnRLlxz4sX5gzYTGa7/vdCbWMgwuXSGk2mrulDPzYvMqG5MFBZ5qF7Jdknwg==, tarball: https://npm.pkg.github.com/download/@flatpay-miscellaneous/proto-portal-kit/10.0.0/b98beeeb7c96e6393677ba9eed6e10d0640cb70a}
+  '@flatpay-miscellaneous/proto-portal-kit@10.1.0':
+    resolution: {integrity: sha512-N1/H7Bt7ldU0mJJODJfioyI2oAHJ7QRnqVcMDaDlBuYNMqRyPggIMPT3uKIJQVB4UDwBpBn3FhKxXf/qw3pQpQ==, tarball: https://npm.pkg.github.com/download/@flatpay-miscellaneous/proto-portal-kit/10.1.0/69f811917ce5c6a683982c89152c92009b94dbd7}
     peerDependencies:
       '@headlessui/react': ^2.2.10
       next: ^15.0.0 || ^16.0.0
@@ -1363,7 +1363,7 @@ snapshots:
       - supports-color
       - tailwindcss
 
-  '@flatpay-miscellaneous/proto-portal-kit@10.0.0(@headlessui/react@2.2.10(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@types/react@19.2.17)(next@16.2.10(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react-dropzone@20.1.3(@types/react@19.2.17)(react@19.2.7))(react-hook-form@7.90.0(@types/react@19.2.17)(react@19.2.7))(react-i18next@17.0.16(i18next@26.4.4(typescript@6.0.3))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(typescript@6.0.3))(react-icons@5.7.0(react@19.2.7))(react@19.2.7)(tailwindcss@4.3.3)':
+  '@flatpay-miscellaneous/proto-portal-kit@10.1.0(@headlessui/react@2.2.10(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@types/react@19.2.17)(next@16.2.10(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react-dropzone@20.1.3(@types/react@19.2.17)(react@19.2.7))(react-hook-form@7.90.0(@types/react@19.2.17)(react@19.2.7))(react-i18next@17.0.16(i18next@26.4.4(typescript@6.0.3))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(typescript@6.0.3))(react-icons@5.7.0(react@19.2.7))(react@19.2.7)(tailwindcss@4.3.3)':
     dependencies:
       '@flatpay-dk/designsystem': 0.1.0(patch_hash=c0211c1aa9070e3a614ae01342fe7191ff1700176fdb517892f89610e2be66af)(@headlessui/react@2.2.10(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react-dropzone@20.1.3(@types/react@19.2.17)(react@19.2.7))(react-hook-form@7.90.0(@types/react@19.2.17)(react@19.2.7))(react-i18next@17.0.16(i18next@26.4.4(typescript@6.0.3))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(typescript@6.0.3))(react-icons@5.7.0(react@19.2.7))(react@19.2.7)(tailwindcss@4.3.3)
       '@headlessui/react': 2.2.10(react-dom@19.2.7(react@19.2.7))(react@19.2.7)

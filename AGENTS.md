@@ -30,17 +30,20 @@ yet: formatting helpers, metrics and charts, the filter pattern, overlays
   `app/globals.css`.
 - **Only fall back to `@flatpay-miscellaneous/proto-portal-kit`** when
   `designsystem` has no equivalent (for example `Modal`, `Sheet`, `Drawer`,
-  `Card`, `Chart`, `Pagination`, `Tabs`, `MetricCard`, `SummaryBox`, the
-  `FilterBar` pattern, or `formatCurrency`). Say so to the user when you do.
+  `Card`, `Chart`, `Pagination`, `Tabs`, `MetricCard`, `SummaryBox`,
+  `Combobox`, `DatePicker`, the `FilterBar` pattern, or `formatCurrency`).
+  Say so to the user when you do.
 - When both packages export the same name, use the `designsystem` one. If
   you must import both, alias the kit one
   (`import { Link as KitLink } from …`).
 - Before using a `designsystem` component or prop, check the "Flatpay Portal
   Storybook" MCP (see the next section). Never assume a prop exists. The
   Storybook can be ahead of the installed version, so it sometimes documents
-  components the installed `0.1.0` doesn't export (e.g. `DatePicker`,
-  `Combobox`). Grep `node_modules/@flatpay-dk/designsystem/dist/index.d.ts`
-  before relying on one.
+  components the installed `0.1.0` doesn't export (e.g. `Combobox`,
+  `DatePicker`, `Modal`, `Pagination`, `SummaryBox`). Grep
+  `node_modules/@flatpay-dk/designsystem/dist/index.d.ts` before relying on
+  one, and until the designsystem ships it, use the `proto-portal-kit`
+  version and its types, not the Storybook props.
 - For `proto-portal-kit`, use the design-system MCP (`list_components`,
   `get_component`, `get_pattern`, `search_design_system`, with
   `version: "10"`), and check the installed types in
@@ -108,10 +111,11 @@ import { Card, MetricCard, Modal, formatCurrency, /* … */ } from "@flatpay-mis
 
 **`@flatpay-miscellaneous/proto-portal-kit`** (non-exhaustive):
 
-- **Formatting**: `Currency`, `DateTime`, `DateTimeRange`, `Duration`, and the helpers `formatCurrency`, `formatDateTime`, `formatDuration`, `formatRelativeTime`
+- **Formatting**: `Currency`, `DateTime`, `DateTimeRange`, `Duration`, and the helpers `formatCurrency`, `formatDateTime`, `formatDateLong`, `formatDateNumeric`, `formatDateRange`, `formatDuration`, `formatRelativeTime`
 - **Identity & links**: `Avatar`, `AvatarGroup`, `TransferAvatar`, `Link`, `CopyField`, `FlatpayLogo`, `FlatpayMarque`
 - **Metrics & data display**: `MetricCard`, `MetricsGroup`, `SummaryBox`, `Chart`, `Card` (with `CardHeader`, `CardTitle`, `CardContent`, …), `DataRow`, `DetailField`, `Timeline`, `TransferGroup`, `TransferRow`, `Faq`, `FaqItem`
 - **Navigation**: `Tabs`, `Tab`, `SegmentedControl`, `Pagination`, `Search`, `NavCard`
+- **Pickers**: `Combobox` (single or `multiple`), `DatePicker` (button, `typeable` or month `granularity`), `DateRangePicker`, `DateFilterPicker` (preset sidebar, optional range, time and month/week stepper; `DATE_FILTER_DEFAULT_PRESETS`)
 - **Filters**: `FilterBar`, `MobileFilterBar`, `FilterDrawer`, `FilterSearchField`, `FiltersIconButton`, `ColumnsMenu`
 - **Overlays & feedback**: `Modal`, `Sheet`, `Drawer` (each with `…Header`, `…Body`, `…Footer`), `CoachMark`, `SuccessScreen`
 - **Landing blocks**: `Hero`, `CallToAction`, `PartnerBlock`, `StatementBlock`, `Testimonial`

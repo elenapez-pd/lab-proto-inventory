@@ -763,7 +763,7 @@ Some text with **bold** and *italic*.
           <section id="portal-kit" className="flex scroll-mt-8 flex-col gap-12">
             <SectionHeader
               title="proto-portal-kit"
-              description="@flatpay-miscellaneous/proto-portal-kit v10.0.0. Builds on the designsystem and adds formatting, metrics, charts, dialogs and landing blocks."
+              description="@flatpay-miscellaneous/proto-portal-kit v10.1.0. Builds on the designsystem and adds formatting, metrics, charts, pickers, dialogs and landing blocks."
               variant="h1"
             />
             <PortalKitSections />
