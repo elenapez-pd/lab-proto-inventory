@@ -4,3 +4,8 @@ patchedDependencies:
   '@flatpay-dk/designsystem@0.1.1': patches/@flatpay-dk__designsystem@0.1.1.patch
 allowBuilds:
   sharp: true
+# pnpm 12 rejects versions published less than a day ago. These are our own
+# packages, so let new releases install straight away.
+minimumReleaseAgeExclude:
+  - '@flatpay-dk/designsystem'
+  - '@flatpay-miscellaneous/proto-portal-kit'
