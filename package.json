@@ -16,12 +16,12 @@
     "@flatpay-dk/designsystem": "0.1.1",
     "@flatpay-miscellaneous/proto-portal-kit": "10.1.0",
     "@tanstack/react-table": "8.21.3",
-    "i18next": "^26.4.4",
+    "i18next": "26.4.4",
     "next": "^16.4.2",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "react-dropzone": "^20.1.4",
-    "react-i18next": "^17.0.16",
+    "react-i18next": "17.0.16",
     "react-icons": "^5.7.0"
   },
   "devDependencies": {
