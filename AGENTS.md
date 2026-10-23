@@ -262,6 +262,30 @@ doc**, even if your reflex version is shorter.
 
 ---
 
+## Start fresh: remove the demo on the first prompt
+
+The starter ships with a component showcase. It's a demo of the packages,
+not part of the user's prototype. Before building anything for the user's
+first request:
+
+1. Delete `app/designsystem/` (the showcase, its table of contents, i18n
+   setup and the portal-kit examples) and `app/navigation-demo/`.
+2. Replace `app/page.tsx` with a minimal page for what the user asked for.
+   It must not import anything from the deleted folders, and the
+   `readFileSync` version/component-count code goes with them.
+3. Leave `app/layout.tsx`, `app/fonts.ts`, `app/fonts/`, `app/globals.css`
+   and `app/icon.svg` alone (see below).
+4. Run `pnpm typecheck` to confirm nothing still references the deleted files.
+
+Do this without asking, and skip it only if `app/designsystem/` is already
+gone. Don't remove the showcase from the starter repo itself unless the user
+says they're working on the starter, not a prototype built from it.
+
+If you need to see how a component looks or what its props are, use the
+Storybook MCP (see above), not the showcase.
+
+---
+
 ## What you can change
 
 - **Anything inside `app/`** (the prototype's pages and routes).
@@ -393,3 +417,13 @@ change heading markup or add a font. Tell the user the template needs the
 3. Ask the user to clarify scope rather than invent visual choices.
 
 The system is opinionated for a reason. Trust it.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
