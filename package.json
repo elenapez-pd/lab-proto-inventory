@@ -17,7 +17,7 @@
     "@flatpay-miscellaneous/proto-portal-kit": "10.1.0",
     "@tanstack/react-table": "8.21.3",
     "i18next": "26.4.4",
-    "next": "^16.4.2",
+    "next": "^16.4.3",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "react-dropzone": "^20.1.4",
@@ -31,5 +31,8 @@
     "@types/react-dom": "^19.2.3",
     "tailwindcss": "^4.3.3",
     "typescript": "^6.0.3"
+  },
+  "engines": {
+    "node": "24.x"
   }
 }
