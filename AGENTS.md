@@ -23,15 +23,15 @@ always an existing component that fits.
 Flatpay engineering. `@flatpay-miscellaneous/proto-portal-kit` builds on it
 (it depends on the designsystem) and adds what the designsystem doesn't have
 yet: formatting helpers, metrics and charts, the filter pattern, overlays
-(`Modal`, `Sheet`, `Drawer`), navigation pieces and landing-page blocks.
+(`Sheet`, `Drawer`), navigation pieces and landing-page blocks.
 
 - **Always prefer `@flatpay-dk/designsystem`** for components and styles.
   Its stylesheet (`@flatpay-dk/designsystem/styles.css`) is imported in
   `app/globals.css`.
 - **Only fall back to `@flatpay-miscellaneous/proto-portal-kit`** when
-  `designsystem` has no equivalent (for example `Modal`, `Sheet`, `Drawer`,
-  `Card`, `Chart`, `Pagination`, `Tabs`, `MetricCard`, `SummaryBox`,
-  `Combobox`, `DatePicker`, the `FilterBar` pattern, or `formatCurrency`).
+  `designsystem` has no equivalent (for example `Sheet`, `Drawer`,
+  `Card`, `Chart`, `Pagination`, `Tabs`, `MetricCard`, the `FilterBar`
+  pattern, or `formatCurrency`).
   Say so to the user when you do.
 - When both packages export the same name, use the `designsystem` one. If
   you must import both, alias the kit one
@@ -39,8 +39,7 @@ yet: formatting helpers, metrics and charts, the filter pattern, overlays
 - Before using a `designsystem` component or prop, check the "Flatpay Portal
   Storybook" MCP (see the next section). Never assume a prop exists. The
   Storybook can be ahead of the installed version, so it sometimes documents
-  components the installed `0.1.0` doesn't export (e.g. `Combobox`,
-  `DatePicker`, `Modal`, `Pagination`, `SummaryBox`). Grep
+  components the installed version doesn't export (e.g. `Pagination`). Grep
   `node_modules/@flatpay-dk/designsystem/dist/index.d.ts` before relying on
   one, and until the designsystem ships it, use the `proto-portal-kit`
   version and its types, not the Storybook props.
@@ -97,14 +96,15 @@ Everything you need is already installed. Import from the two packages:
 
 ```tsx
 import { Button, Page, DataTable, /* … */ } from "@flatpay-dk/designsystem";
-import { Card, MetricCard, Modal, formatCurrency, /* … */ } from "@flatpay-miscellaneous/proto-portal-kit";
+import { Card, MetricCard, Sheet, formatCurrency, /* … */ } from "@flatpay-miscellaneous/proto-portal-kit";
 ```
 
 **`@flatpay-dk/designsystem`** (non-exhaustive):
 
 - **Actions**: `Button`, `IconButton`, `Dropdown`, `Popover`, `PopoverTrigger`, `PopoverContent`
-- **Forms**: `Input`, `TextArea`, `Select`, `Checkbox`, `Switch`, `RadioGroup`, `Slider`, `FileUpload`, `LanguageSelect`, and the react-hook-form wrappers `FormInput`, `FormSelect`, `FormSwitch`, `FormTextArea`, `FormRadioGroup`
+- **Forms**: `Input`, `TextArea`, `Select`, `Combobox`, `DatePicker`, `Checkbox`, `Switch`, `RadioGroup`, `Slider`, `FileUpload`, `LanguageSelect`, and the react-hook-form wrappers `FormInput`, `FormSelect`, `FormCombobox`, `FormDatePicker`, `FormSwitch`, `FormTextArea`, `FormRadioGroup`
 - **Text & structure**: `Heading`, `Paragraph`, `Markdown`, `SectionHeader`, `Divider`, `Icon`, `Accordion`, `AccordionItem`
+- **Overlays & summaries**: `Modal`, `FormModal`, `SummaryBox`
 - **Status & feedback**: `Badge`, `Tag`, `Banner`, `Toast`, `ToastContainer`, `Tooltip`, `Skeleton`, `Spinner`, `Stepper`
 - **Layout**: `Page` (`Page.Header`, `Page.Title`, `Page.Actions`, `Page.Body`, `Page.Footer`), `PageHeader`, `PageLayout`
 - **Tables**: `DataTable`, `IndexTable`, `TableCell` (`TableCell.Amount`, …), `BulkActionContainer`
@@ -113,11 +113,10 @@ import { Card, MetricCard, Modal, formatCurrency, /* … */ } from "@flatpay-mis
 
 - **Formatting**: `Currency`, `DateTime`, `DateTimeRange`, `Duration`, and the helpers `formatCurrency`, `formatDateTime`, `formatDateLong`, `formatDateNumeric`, `formatDateRange`, `formatDuration`, `formatRelativeTime`
 - **Identity & links**: `Avatar`, `AvatarGroup`, `TransferAvatar`, `Link`, `CopyField`, `FlatpayLogo`, `FlatpayMarque`
-- **Metrics & data display**: `MetricCard`, `MetricsGroup`, `SummaryBox`, `Chart`, `Card` (with `CardHeader`, `CardTitle`, `CardContent`, …), `DataRow`, `DetailField`, `Timeline`, `TransferGroup`, `TransferRow`, `Faq`, `FaqItem`
+- **Metrics & data display**: `MetricCard`, `MetricsGroup`, `Chart`, `Card` (with `CardHeader`, `CardTitle`, `CardContent`, …), `DataRow`, `DetailField`, `Timeline`, `TransferGroup`, `TransferRow`, `Faq`, `FaqItem`
 - **Navigation**: `Tabs`, `Tab`, `SegmentedControl`, `Pagination`, `Search`, `NavCard`
-- **Pickers**: `Combobox` (single or `multiple`), `DatePicker` (button, `typeable` or month `granularity`), `DateRangePicker`, `DateFilterPicker` (preset sidebar, optional range, time and month/week stepper; `DATE_FILTER_DEFAULT_PRESETS`)
 - **Filters**: `FilterBar`, `MobileFilterBar`, `FilterDrawer`, `FilterSearchField`, `FiltersIconButton`, `ColumnsMenu`
-- **Overlays & feedback**: `Modal`, `Sheet`, `Drawer` (each with `…Header`, `…Body`, `…Footer`), `CoachMark`, `SuccessScreen`
+- **Overlays & feedback**: `Sheet`, `Drawer` (each with `…Header`, `…Body`, `…Footer`), `CoachMark`, `SuccessScreen`
 - **Landing blocks**: `Hero`, `CallToAction`, `PartnerBlock`, `StatementBlock`, `Testimonial`
 
 The home page of this app (`/`) renders every component live, in two sections:
@@ -227,9 +226,14 @@ wrappers** (when you use react-hook-form) rather than a bare `<input>`. For
 money, show values with `formatCurrency(value, "DKK")` from
 `proto-portal-kit`.
 
-For interactive surfaces, **prefer the kit's `Modal`, `Sheet` and `Drawer`
-components** over hand-rolled overlays. They handle focus trap, scroll lock, and
+For interactive surfaces, **prefer the designsystem's `Modal` and the
+kit's `Sheet` and `Drawer` components** over hand-rolled overlays. They handle focus trap, scroll lock, and
 return-focus-on-close correctly.
+
+**Dates and ranges**: use the designsystem `DatePicker` for every date input.
+Pass `variant="single"` for one date and `variant="range"` (optionally with
+`rangeLimit`) for a period. The kit's `DateRangePicker` and `DateFilterPicker`
+were removed in v11, so don't look for them.
 
 ## Patterns: use them, don't reinvent them
 
@@ -247,7 +251,7 @@ your own version from raw primitives.
 Concrete example — **filters**: the canonical pattern uses
 `FilterBar` (desktop), `MobileFilterBar` + `FilterDrawer` (mobile),
 and `ColumnsMenu` from `@flatpay-miscellaneous/proto-portal-kit`. Switch
-between them with responsive Tailwind classes (`md:`), because v10 doesn't
+between them with responsive Tailwind classes (`md:`), because the kit doesn't
 ship a `useMediaQuery` hook. `FilterDrawer` and the dropdown `ColumnsMenu`
 are absolutely positioned, so give them a `relative` parent or they stick to
 the page edge. **Don't** build a chevron-prev/next stepper

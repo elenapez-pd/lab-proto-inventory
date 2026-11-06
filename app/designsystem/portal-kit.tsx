@@ -16,14 +16,9 @@ import {
   Chart,
   CoachMark,
   ColumnsMenu,
-  Combobox,
   CopyField,
   Currency,
-  DATE_FILTER_DEFAULT_PRESETS,
   DataRow,
-  DateFilterPicker,
-  DatePicker,
-  DateRangePicker,
   DateTime,
   DateTimeRange,
   DetailField,
@@ -45,10 +40,6 @@ import {
   MetricCard,
   MetricsGroup,
   MobileFilterBar,
-  Modal,
-  ModalBody,
-  ModalFooter,
-  ModalHeader,
   NavCard,
   PERIOD_PRESET_SUBSETS,
   Pagination,
@@ -61,7 +52,6 @@ import {
   SheetHeader,
   StatementBlock,
   SuccessScreen,
-  SummaryBox,
   Tabs,
   Testimonial,
   Timeline,
@@ -75,10 +65,7 @@ import {
   resolvePeriod,
   useAnimatedNumber,
   useTabs,
-  type DateFilterValue,
-  type DateRange,
   type FilterDef,
-  type MonthValue,
   type PeriodPreset,
   type SearchSuggestion,
 } from "@flatpay-miscellaneous/proto-portal-kit";
@@ -104,7 +91,6 @@ export const PORTAL_KIT_SECTIONS = [
   { id: "kit-metrics", title: "Metrics & charts" },
   { id: "kit-data", title: "Data display" },
   { id: "kit-navigation", title: "Navigation & filters" },
-  { id: "kit-pickers", title: "Pickers" },
   { id: "kit-overlays", title: "Dialogs" },
   { id: "kit-marketing", title: "Landing & success" },
 ] as const;
@@ -146,81 +132,6 @@ const TREND = [
   { x: new Date("2026-10-13"), y: 6200 },
   { x: new Date("2026-10-17"), y: 5900 },
 ];
-
-const COUNTRIES = [
-  { value: "dk", label: "Denmark", description: "DKK" },
-  { value: "se", label: "Sweden", description: "SEK" },
-  { value: "no", label: "Norway", description: "NOK" },
-  { value: "fi", label: "Finland", description: "EUR" },
-  { value: "is", label: "Iceland", description: "ISK", disabled: true },
-];
-
-function ComboboxDemo() {
-  const [country, setCountry] = useState<string | null>("dk");
-  const [markets, setMarkets] = useState<string[]>(["dk", "se"]);
-  return (
-    <div className="grid max-w-3xl gap-6 sm:grid-cols-2">
-      <Combobox
-        label="Country"
-        placeholder="Search countries"
-        options={COUNTRIES}
-        value={country}
-        onValueChange={setCountry}
-      />
-      <Combobox
-        multiple
-        showSelectAll
-        label="Markets"
-        placeholder="Search markets"
-        options={COUNTRIES}
-        value={markets}
-        onValueChange={setMarkets}
-      />
-    </div>
-  );
-}
-
-function DatePickersDemo() {
-  const [day, setDay] = useState<Date | null>(new Date("2026-10-18"));
-  const [typed, setTyped] = useState<Date | null>(null);
-  const [month, setMonth] = useState<MonthValue | null>({ year: 2026, month: 10 });
-  const [range, setRange] = useState<DateRange | null>(null);
-  return (
-    <div className="grid max-w-3xl gap-6 sm:grid-cols-2">
-      <DatePicker label="Date" value={day} onValueChange={setDay} />
-      <DatePicker
-        variant="typeable"
-        label="Payout date"
-        helpText="Type dd/MM/yyyy or pick from the calendar"
-        value={typed}
-        onValueChange={setTyped}
-      />
-      <DatePicker granularity="month" label="Statement month" value={month} onValueChange={setMonth} />
-      <DateRangePicker label="Period" value={range} onValueChange={setRange} />
-    </div>
-  );
-}
-
-function DateFilterDemo() {
-  const [value, setValue] = useState<DateFilterValue | null>(null);
-  return (
-    <div className={ROW}>
-      <DateFilterPicker
-        label="Date range"
-        showEndDate
-        presets={DATE_FILTER_DEFAULT_PRESETS}
-        value={value}
-        onValueChange={setValue}
-      />
-      <DateFilterPicker
-        variant="stepper"
-        granularity="month"
-        label="Month"
-        defaultValue={null}
-      />
-    </div>
-  );
-}
 
 function AnimatedNumber() {
   const value = useAnimatedNumber(124_500, { durationMs: 1500 });
@@ -376,38 +287,14 @@ function FilterDemo() {
 }
 
 function DialogsDemo() {
-  const [modal, setModal] = useState(false);
-  const [alert, setAlert] = useState(false);
   const [sheet, setSheet] = useState(false);
   const [drawer, setDrawer] = useState(false);
   return (
     <>
       <div className={ROW}>
-        <Button label="Modal (form)" variant="secondary" onClick={() => setModal(true)} />
-        <Button label="Modal (alert)" variant="secondary" onClick={() => setAlert(true)} />
         <Button label="Sheet" variant="secondary" onClick={() => setSheet(true)} />
         <Button label="Drawer" variant="secondary" onClick={() => setDrawer(true)} />
       </div>
-
-      <Modal open={modal} onOpenChange={setModal}>
-        <ModalHeader title="Issue a refund" description="The amount goes back to the card." />
-        <ModalBody>
-          <DataRow label="Payment" value="#4821" />
-          <DataRow label="Amount" value={<Currency value={1249.5} code="DKK" />} />
-        </ModalBody>
-        <ModalFooter>
-          <Button label="Cancel" variant="secondary" onClick={() => setModal(false)} />
-          <Button label="Refund" onClick={() => setModal(false)} />
-        </ModalFooter>
-      </Modal>
-
-      <Modal open={alert} onOpenChange={setAlert} size="sm">
-        <ModalHeader title="Delete this report?" description="You can't undo this." />
-        <ModalFooter layout="stack">
-          <Button label="Delete" onClick={() => setAlert(false)} />
-          <Button label="Keep it" variant="secondary" onClick={() => setAlert(false)} />
-        </ModalFooter>
-      </Modal>
 
       <Sheet open={sheet} onOpenChange={setSheet}>
         <SheetHeader title="Terminal details" />
@@ -594,20 +481,6 @@ export function PortalKitSections() {
             comparison={{ tone: "neutral", value: "0%", period: "last week" }}
           />
         </Example>
-        <Example name="SummaryBox" note="bare, with status and with a trend">
-          <div className="grid max-w-5xl gap-4 sm:grid-cols-3">
-            <SummaryBox label="Total">12.480 kr</SummaryBox>
-            <SummaryBox label="Payout" status={{ label: "Pending", variant: "warning" }}>
-              9.120 kr
-            </SummaryBox>
-            <SummaryBox
-              label="Net sales"
-              trend={{ tone: "positive", value: "+8,2%", period: "past 30 days" }}
-            >
-              48.310 kr
-            </SummaryBox>
-          </div>
-        </Example>
         <Example name="Chart, bar" note="columnar data API, with a comparison series">
           <Chart
             ariaLabel="Sales this week against last week"
@@ -790,20 +663,8 @@ export function PortalKitSections() {
         <FilterDemo />
       </Demo>
 
-      <Demo id="kit-pickers" title="Pickers">
-        <Example name="Combobox" note="single and multiple, with descriptions and a disabled option">
-          <ComboboxDemo />
-        </Example>
-        <Example name="DatePicker, DateRangePicker" note="button, typeable and month variants">
-          <DatePickersDemo />
-        </Example>
-        <Example name="DateFilterPicker" note="preset sidebar with range, and a month stepper">
-          <DateFilterDemo />
-        </Example>
-      </Demo>
-
-      <Demo id="kit-overlays" title="Dialogs" description="Modal, Sheet and Drawer share Header, Body and Footer parts.">
-        <Example name="Modal, Sheet and Drawer">
+      <Demo id="kit-overlays" title="Dialogs" description="Sheet and Drawer share Header, Body and Footer parts.">
+        <Example name="Sheet and Drawer">
           <DialogsDemo />
         </Example>
         <Example name="CoachMark" note="a static callout. Position sets the arrow.">
