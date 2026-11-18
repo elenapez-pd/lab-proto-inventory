@@ -1,0 +1,27 @@
+{
+  "starter": "Flatpay-Miscellaneous/lab-proto-portalStarter",
+  "version": 1,
+  "marketplaces": {
+    "lab-plugins": "Flatpay-Miscellaneous/lab-plugins"
+  },
+  "plugins": [
+    "vercel@claude-plugins-official",
+    "figma@claude-plugins-official",
+    "product-assistant@lab-plugins",
+    "design-flatpay-dev-mcp@lab-plugins"
+  ],
+  "mcpAuth": [
+    "Flatpay Portal Storybook (project .mcp.json)",
+    "design-flatpay-dev-mcp (design.flatpay.dev)"
+  ],
+  "managed": [
+    ".claude/hooks",
+    ".claude/skills/update-starter",
+    ".claude/starter.json",
+    ".claude/README.md",
+    ".vercelignore"
+  ],
+  "merge": [
+    ".claude/settings.json"
+  ]
+}

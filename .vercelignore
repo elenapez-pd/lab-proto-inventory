@@ -1,0 +1,16 @@
+# Deploys ship the working tree, not git — keep dev artifacts and secrets out.
+.env*
+.git
+.github
+.claude
+.mcp.json
+.vercel
+.next
+node_modules
+tsconfig.tsbuildinfo
+*.log
+.DS_Store
+CLAUDE.md
+AGENTS.md
+CODEOWNERS
+preview.png

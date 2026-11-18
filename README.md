@@ -25,6 +25,8 @@ registry on GitHub. You need to tell your computer where to find it and prove
 you're allowed to install it. **You only do this once.** Every future
 prototype works without redoing it.
 
+> **Not technical, or just want it done?** Open Claude Code in this folder and type **`/product-assistant:setup-github`** (from the `product-assistant` plugin) and choose "publish prototypes". It walks you through GitHub access and Vercel step by step in plain language.
+
 ### 1. Make a personal access token (classic)
 
 - Go to <https://github.com/settings/tokens/new>.
