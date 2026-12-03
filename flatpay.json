@@ -1,21 +1,30 @@
 {
   "$schema": "https://prototypes.flatpay.dev/schemas/manifest.json",
-  "name": "Portal Starter",
-  "slug": "portal-starter",
-  "description": "Blank canvas — the starting point cloned for every Flatpay portal prototype. Wires the @flatpay-dk/designsystem and @flatpay-miscellaneous/proto-portal-kit packages and all brand fonts out of the box.",
+  "name": "Inventory",
+  "slug": "inventory",
+  "description": "Clickable prototype of Inventory V1 in the Flatpay portal: Stock overview with Adjust inventory dialog, Products list with stock status, product-page stock settings, and AI import with the track-inventory choice.",
   "status": "demo-ready",
   "risk": "low",
   "dataClass": "internal",
-  "allowedEnvs": ["local", "preview"],
+  "allowedEnvs": [
+    "local",
+    "preview"
+  ],
   "model": {
     "provider": "anthropic",
-    "name": "claude-opus-4-7"
+    "name": "claude-sonnet-5-5"
   },
   "owner": {
-    "githubLogin": "derekfidler"
+    "githubLogin": "elenapez-pd"
   },
-  "previewUrl": "https://starter.prototypes.flatpay.dev",
-  "tags": [],
+  "previewUrl": "https://inventory.prototypes.flatpay.dev",
+  "tags": [
+    "inventory",
+    "stock",
+    "pos",
+    "products",
+    "retail"
+  ],
   "launch": {
     "install": "pnpm install",
     "dev": "pnpm dev"
